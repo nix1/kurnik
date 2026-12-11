@@ -49,12 +49,14 @@
 | 2023-07-04 | 2023-09-22 | `451/2023` | `GBR.6740.379.2023.JA` | `191/9, 198/3` (+ obr. `0010`: `2/2, 2/5`) | 1 489 | **Budowa budynku inwentarskiego oraz zmiana sposobu użytkowania chlewni na kurnik, 2 silosy paszowe, agregat** *(A. Kula)* |
 | 2021-12-07 | 2022-01-19 | `31/2022` | `GBR.6740.1176.2021.JA` | `169` | 872 | Budowa warsztatu samochodowego |
 | 2021-08-24 | 2021-09-17 | `806/2021` | `GBR.6740.830.2021.JA` | `168/9` | 938 | Budynek mieszkalny jednorodzinny |
-| 2021-05-10 | 2021-06-15 | `483/2021` | `GBR.6740.414.2021.JA` | `168/89` | 712 | Budynek mieszkalny jednorodzinny |
 | 2021-03-04 | 2021-03-26 | `221/2021` | `GBR.6740.164.2021.JA` | `250` | 1 222 | Budynek mieszkalny jednorodzinny z garażem, szambo i zbiornik LPG |
 | 2020-07-21 | 2020-08-19 | `671/2020` | `GBR.6740.721.2020.JA` | `11/3` | 1 | Wewnętrzna instalacja gazu dla budynku mieszkalnego jednorodzinnego |
-| 2020-01-15 | 2020-02-20 | `118/2020` | `GBR.6740.18.2020.JA` | `191/3, 191/9, 191/10, 198/3, 289, 291` | 1 | Rozbudowa sieci SN i nN (PGE Dystrybucja S.A.) |
-| 2019-09-16 | 2019-09-20 | `762/2019` | `GBR.6740.859.2019.NS` | `53/2` | 1 | Zmiana decyzji o pozwoleniu na budowę |
 | 2017-09-15 | 2017-11-03 | `763/2017` | `AB.6740.672.2017.IB` | `213/2` | 754 | Budynek mieszkalny jednorodzinny wraz z infrastrukturą techniczną |
+
+### Zgłoszenia budowlane w Modrzewku (`wynik_zgloszenia_2022_up.csv` + live RWDZ):
+- `2023-10-17` | Wach Barbara i Wiesław | *Budowa sieci wodociągowej* | dz. **`221/1, 221/9, 222/4, 287`** (tuż obok Osady Modrzewek) | **Brak sprzeciwu**
+- `2023-03-31` | Gmina Wolbórz | *Budowa oświetlenia ulicznego* | **Sprawa w toku**
+- `2022-02-03` | Gmina Wolbórz | *Budowa oświetlenia ulicznego* | **Wycofano wniosek**
 
 ### Wybrane wnioski z live RWDZ bez wydanej decyzji pozytywnej (Modrzewek):
 - `2019-08-30` | **Pietras Tomasz** | *Budowa dwóch budynków inwentarskich, dwa zewnętrzne zbiorniki na gnojowicę, bateria 4 silosów zbożowych, zbiornik na ścieki* | **Bez rozpatrzenia**
