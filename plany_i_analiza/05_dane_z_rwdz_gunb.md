@@ -8,10 +8,12 @@
 
 ## 1. Najważniejsze odkrycia (twarde dowody do sprawy `ZOS.6220.10.2025.MJ`)
 
-### A. Chlewnia inwestora na dz. 214 (DŚU z 17.05.2018 r.) — brak pozwolenia na budowę!
-- W live wyszukiwarce RWDZ widnieje wniosek **Tomasza Pietrasa** z dnia **30.08.2019 r.**: *„Budowa dwóch budynków inwentarskich, dwa zewnętrzne zbiorniki na gnojowicę, bateria 4 silosów zbożowych, zbiornik na ścieki”* — zakończony statusem **„Bez rozpatrzenia”** (`detail_url: /wniosek/e771aec5-1bde-4da8-b958-b4aabe50278f/`).
+### A. Chlewnia inwestora na dz. 214 (DŚU z 17.05.2018 r.) — twardy dowód braku pozwolenia na budowę!
+- W karcie szczegółowej RWDZ GUNB (stan na `10.12.2026 r.`) widnieje wniosek **Tomasza Pietrasa** nr **`GBR.6740.810.2019.JA`** z dnia **30.08.2019 r.** (Starosta Powiatu Piotrków Trybunalski) dotyczący dokładnie **działki nr `214`** (obręb `101011_5.0023` Modrzewek):
+  - *Zamierzenie:* *„Budowa dwóch budynków inwentarskich, dwa zewnętrzne zbiorniki na gnojowicę, bateria 4 silosów zbożowych, zbiornik na ścieki”* (kubatura **`7 950 m³`**, kat. II, proj. Ewa Katarasińska).
+  - *Przebieg:* wezwanie do uzupełnienia braków formalnych (art. 64 § 2 KPA) z dnia **`12.09.2019 r.`**, braków **nie uzupełniono** → status: **„Bez rozpatrzenia”** (`Wniosek bez rozpoznania: Tak`, brak decyzji).
 - W pełnym rejestrze wydanych pozwoleń na budowę (`wynik_lodzkie.csv`, 2016–10.12.2026) **nie istnieje ani jedna pozytywna decyzja na budowę chlewni na dz. 214**!
-- **Skutek prawny:** potwierdza to przypuszczenie, że decyzja środowiskowa dla chlewni na dz. 214 z `17.05.2018 r.` (`RB.6220.6.19.2017.MJ`) najprawdopodobniej **wygasła w czerwcu 2024 r.** (art. 72 ust. 3 ustawy OOŚ — 6 lat ważności), chyba że inwestor uzyskał odrębne postanowienie o jej przedłużeniu do 10 lat (art. 72 ust. 4 OOŚ — do weryfikacji w UM Wolbórz).
+- **Skutek prawny:** oficjalny dowód obalający twierdzenie z raportu OOŚ, że chlewnia *„jest w trakcie realizacji”*, oraz potwierdzający, że decyzja środowiskowa z `17.05.2018 r.` (`RB.6220.6.19.2017.MJ`) najprawdopodobniej **wygasła w czerwcu 2024 r.** (art. 72 ust. 3 ustawy OOŚ — 6 lat ważności), chyba że inwestor uzyskał odrębne postanowienie o jej przedłużeniu do 10 lat (art. 72 ust. 4 OOŚ — do weryfikacji w UM Wolbórz).
 
 ### B. Drugi kurnik w samym Modrzewku (dz. `191/9`, `198/3`) — pominięty w raporcie OOŚ!
 - **Decyzja nr `451/2023`** z dnia **22.09.2023 r.** (znak wniosku: `GBR.6740.379.2023.JA`, wpływ `04.07.2023 r.`, kubatura `1 489 m³`, inwestor wg live RWDZ: **Agnieszka Kula**):
@@ -59,8 +61,8 @@
 - `2022-02-03` | Gmina Wolbórz | *Budowa oświetlenia ulicznego* | **Wycofano wniosek**
 
 ### Wybrane wnioski z live RWDZ bez wydanej decyzji pozytywnej (Modrzewek):
-- `2019-08-30` | **Pietras Tomasz** | *Budowa dwóch budynków inwentarskich, dwa zewnętrzne zbiorniki na gnojowicę, bateria 4 silosów zbożowych, zbiornik na ścieki* | **Bez rozpatrzenia**
-- `2026-08-26` | Pruscy Katarzyna i Mariusz | *Budowa magazynu sprzętu rolniczego i płodów rolnych* | **W trakcie rozpatrywania**
+- `2019-08-30` | nr **`GBR.6740.810.2019.JA`** | **Pietras Tomasz** | dz. **`214`** (obr. `101011_5.0023`), kub. `7 950 m³` | *Budowa dwóch budynków inwentarskich, dwa zewnętrzne zbiorniki na gnojowicę, bateria 4 silosów zbożowych, zbiornik na ścieki* | **Bez rozpatrzenia** (wezwanie z `12.09.2019 r.` nieuzupełnione)
+- `2026-08-26` | nr `WAB.6740.464.2026` | Pruscy Katarzyna i Mariusz | *Budowa magazynu sprzętu rolniczego i płodów rolnych* | **W trakcie rozpatrywania**
 
 ---
 

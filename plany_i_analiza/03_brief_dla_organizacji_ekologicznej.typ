@@ -146,8 +146,8 @@ Prosimy o rozważenie przystąpienia Państwa organizacji do postępowania o wyd
 ][Raport OOŚ, rozdz. 10.3, s. 102–115 (Tabela 30)]
 
 #zarzut(8, [Brak oceny kumulacji, dzielenie przedsięwzięcia])[
-  Raport *pomija istniejącą fermę brojlerów w Stanisławowie* (ok. 500 m, dz. 210–213; poz. bud. nr 479/2020 z 01.07.2020, 13 940 m³), *drugi kurnik w Modrzewku* (dz. 191/9, 198/3; poz. bud. nr 451/2023 z 22.09.2023, 1 489 m³), chlewnię na dz. 130 i bydło z ARiMR (14,34–19,90 DJP). Wniosek inwestora z 30.08.2019 o budowę chlewni na dz. 214 pozostał w RWDZ *bez rozpatrzenia* – DŚU z 17.05.2018 (231,56 DJP) prawdopodobnie wygasła w 2024 r. (art. 72 ust. 3 OOŚ).
-][Raport s. 232; opinia Marszałka pkt 12–18; ARiMR; DŚU 17.05.2018; RWDZ GUNB (479/2020, 451/2023, wniosek 30.08.2019)]
+  Raport *pomija istniejącą fermę brojlerów w Stanisławowie* (ok. 500 m, dz. 210–213; poz. bud. nr 479/2020 z 01.07.2020, 13 940 m³), *drugi kurnik w Modrzewku* (dz. 191/9, 198/3; poz. bud. nr 451/2023 z 22.09.2023, 1 489 m³), chlewnię na dz. 130 i bydło z ARiMR (14,34–19,90 DJP). Wniosek inwestora nr GBR.6740.810.2019.JA z 30.08.2019 o chlewnię na dz. 214 pozostał *bez rozpatrzenia* – DŚU z 17.05.2018 (231,56 DJP) prawdopodobnie wygasła w 2024 r. (art. 72 ust. 3 OOŚ).
+][Raport s. 232; opinia Marszałka pkt 12–18; ARiMR; DŚU 17.05.2018; RWDZ GUNB (479/2020, 451/2023, GBR.6740.810.2019.JA)]
 
 #zarzut(9, [Woda, studnia i ścieki])[
   Obejście progu 10 m³/h (§ 3 ust. 1 pkt 74): studnia ma Qdop = 24 m³/h, a Qeksp zaniżono do 9 m³/h, uśredniając roczne zużycie na 8 640 h. Pad-cooling dla 6 hal: 10 m³/rok. Brak wody przeciwpożarowej (9 m³/h = 2,5 l/s). Zbiorniki na ścieki z mycia (20 m³/halę) 3× za małe wobec 56,75 m³/halę/cykl. 15 000 m³/rok niepodczyszczonej deszczówki do rowu melioracyjnego (JCWP w złym stanie). W projekcie geologicznym wklejka „dolina Wieprza”.
