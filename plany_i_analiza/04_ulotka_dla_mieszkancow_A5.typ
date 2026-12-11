@@ -150,7 +150,7 @@ Wnioskodawcą jest właściciel sąsiedniego gospodarstwa (dz.~214 i 130).
 
 *Sąsiedzi i przyroda*
 - Działka mieszkalna *216/3 przylega do granicy* fermy, 216/4 jest 71 m dalej. Osiedle „Osada Modrzewek” ma warunki zabudowy wydane przed wnioskiem o kurniki.
-- *Obszar Chronionego Krajobrazu Doliny Wolbórki* zaczyna się 20 m od fermy. Przyrodę zinwentaryzowano w jeden dzień – w Boże Ciało, 19.06.2025 – bez badania nietoperzy.
+- *Obszar Chronionego Krajobrazu Doliny Wolbórki* zaczyna się 20 m od fermy. Przyrodę zbadano tylko w jeden dzień (Boże Ciało, 19.06.2025) – bez kontroli wiosennych, jesiennych i nocnych (nietoperze), choć rzetelne badanie wymaga całego sezonu, by nie pominąć lęgów ptaków, płazów i tras migracji.
 
 // ═══════════════════════════════════════════════════════════
 // STRONA 3: ODORY I MAPA INWESTORA
