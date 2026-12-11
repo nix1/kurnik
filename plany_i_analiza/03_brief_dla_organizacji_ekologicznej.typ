@@ -101,7 +101,7 @@
     ..fact("Inwestycja", [6 kurników, 471 000 brojlerów/cykl (3,297 mln/rok), *1 884 DJP* – ok. 9× próg IPPC]),
     ..fact("Lokalizacja", [dz. 215 i 216/2, obręb Modrzewek; brak MPZP; *20 m od OChK Doliny Wolbórki*]),
     ..fact("Organ", [Burmistrz Wolborza, ZOS.6220.10.2025.MJ; wszczęcie 03/16.10.2025]),
-    ..fact("Kumulacja", [chlewnia inwestora na dz. 214 (231,56 DJP) i dz. 130; ferma 8 kurników ok. 500 m]),
+    ..fact("Kumulacja", [chlewnia inwestora na dz. 214 (231,56 DJP) i dz. 130; ferma 8 kurników w Stanisławowie (~500 m) i kurnik w Modrzewku (dz. 191/9, 198/3)]),
     ..fact("Opinie organów", [RZGW 17.07.2026 · RDOŚ 29.10.2026 · PPIS 06.11.2026 · Marszałek 25.11.2026 (*23 zarzuty*)]),
     ..fact("Akta", [raport 241 s., 3 uzupełnienia, opinie, uzgodnienia, arkusze i modelowanie – po OCR i analizie]),
   )
@@ -134,8 +134,8 @@ Prosimy o rozważenie przystąpienia Państwa organizacji do postępowania o wyd
 ][Zał. 13 (ZAŁ 12 ZAŁ 13 ZAŁ 17.pdf, s. 3); uzgodnienie RZGW, s. 8; uzupełnienie 25.09.2026]
 
 #zarzut(5, [Hałas: przekroczenie normy w obliczeniach inwestora])[
-  W dzień *50,1 dB przy normie 50,0 dB* (dz. 216/3); w nocy zapas tylko 0,7 dB (39,3 vs 40 dB). Moc akustyczną 84 wentylatorów dachowych zaniżono o 11 dB – 73 dB zamiast katalogowych 84 dB (karta Big Dutchman BD 820) – powołując się na „izolacyjność dachu” przy otwartych kominach. Pominięto dz. 116/3, 116/4 i osiedle „Osada Modrzewek” z wydanymi WZ.
-][Zał. 18a–d (obliczenia_punkty); zał. 10 (karta BD 820); raport s. 202; uzupełnienie 25.09.2026]
+  W dzień *50,1 dB przy normie 50,0 dB* (dz. 216/3); w nocy zapas tylko 0,7 dB (39,3 vs 40 dB). Moc akustyczną 84 wentylatorów dachowych zaniżono o 11 dB – 73 dB zamiast katalogowych 84 dB (karta Big Dutchman BD 820) – powołując się na „izolacyjność dachu” przy otwartych kominach. Pominięto dz. 116/3, 116/4, osiedle „Osada Modrzewek” z wydanymi WZ oraz nowy dom na dz. 213/5 (poz. bud. nr 173/2024 z 10.04.2024).
+][Zał. 18a–d (obliczenia_punkty); zał. 10 (BD 820); raport s. 202; uzupełnienie 25.09.2026; RWDZ GUNB (GBR.6740.135.2024.JA)]
 
 #zarzut(6, [Odory: niepoparta redukcja o 65%])[
   Bez redukcji strefa przekroczeń (>3% czasu) sięga *739 m na północ*, 380 m na wschód i 280 m na południe i zachód – 11 cudzych działek mieszkalnych. Redukcję 65% oparto na karcie preparatu BIOSAN KZ 2000 przeznaczonego do szamb i gnojowicy, bez badań olfaktometrycznych dla kurników. Marszałek wykazał przekroczenia na obiektach wrażliwych nawet przy tej redukcji.
@@ -146,8 +146,8 @@ Prosimy o rozważenie przystąpienia Państwa organizacji do postępowania o wyd
 ][Raport OOŚ, rozdz. 10.3, s. 102–115 (Tabela 30)]
 
 #zarzut(8, [Brak oceny kumulacji, dzielenie przedsięwzięcia])[
-  Raport *pomija istniejącą fermę 8 kurników w Stanisławowie* (ok. 500 m, dz. 210/2–213), chlewnię inwestora na dz. 130 i bydło z rejestru ARiMR (14,34–19,90 DJP). Decyzja środowiskowa chlewni na dz. 214 (231,56 DJP, z 17.05.2018) prawdopodobnie wygasła w 2024 r. (art. 72 ust. 3 OOŚ – 6 lat).
-][Raport s. 232; opinia Marszałka pkt 12–18; pismo ARiMR; decyzja z 17.05.2018]
+  Raport *pomija istniejącą fermę brojlerów w Stanisławowie* (ok. 500 m, dz. 210–213; poz. bud. nr 479/2020 z 01.07.2020, 13 940 m³), *drugi kurnik w Modrzewku* (dz. 191/9, 198/3; poz. bud. nr 451/2023 z 22.09.2023, 1 489 m³), chlewnię na dz. 130 i bydło z ARiMR (14,34–19,90 DJP). Wniosek inwestora z 30.08.2019 o budowę chlewni na dz. 214 pozostał w RWDZ *bez rozpatrzenia* – DŚU z 17.05.2018 (231,56 DJP) prawdopodobnie wygasła w 2024 r. (art. 72 ust. 3 OOŚ).
+][Raport s. 232; opinia Marszałka pkt 12–18; ARiMR; DŚU 17.05.2018; RWDZ GUNB (479/2020, 451/2023, wniosek 30.08.2019)]
 
 #zarzut(9, [Woda, studnia i ścieki])[
   Obejście progu 10 m³/h (§ 3 ust. 1 pkt 74): studnia ma Qdop = 24 m³/h, a Qeksp zaniżono do 9 m³/h, uśredniając roczne zużycie na 8 640 h. Pad-cooling dla 6 hal: 10 m³/rok. Brak wody przeciwpożarowej (9 m³/h = 2,5 l/s). Zbiorniki na ścieki z mycia (20 m³/halę) 3× za małe wobec 56,75 m³/halę/cykl. 15 000 m³/rok niepodczyszczonej deszczówki do rowu melioracyjnego (JCWP w złym stanie). W projekcie geologicznym wklejka „dolina Wieprza”.
