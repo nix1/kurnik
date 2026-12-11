@@ -130,8 +130,7 @@ Jednocześnie dla 2,35 ha hal i 19 zbiorników gazu nie zapewniono wody do gasze
 Postanowienia RDOŚ nie da się przenieść do decyzji bez rozstrzygnięcia sprzeczności w samej sentencji:
 - pkt I.1 dotyczy *sześciu* budynków inwentarskich, a pkt III.1 nakazuje wykonać *„cztery budynki inwentarskie”*;
 - pkt II.28 zakazuje nocnej pracy wentylatorów szczytowych, a uzasadnienie (s. 9) zakłada ich pracę ciągłą w dzień i w nocy;
-- pkt III.7 pomija zachodni ekran akustyczny o długości 42,6 m (ekran nr 6), który był częścią obliczeń akustycznych;
-- postanowienie w ogóle nie odnosi się do wariantów przedsięwzięcia (art. 66 ust. 1 pkt 5–7 ustawy OOŚ).
+- pkt III.7 pomija zachodni ekran akustyczny o długości 42,6 m (ekran nr 6), który był częścią obliczeń akustycznych.
 
 == 5. Pomiot kurzy (6 594–8 007 Mg rocznie) – sprzeczne warunki organów i niekompletna umowa
 

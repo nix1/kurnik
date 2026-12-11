@@ -239,8 +239,7 @@ Protest „bo nie chcemy” nie wystarczy. Liczą się błędy w dokumentach –
   - obornik w halach – Sanepid zakazuje, RDOŚ pozwala, Wody Polskie każą wywozić całość,
   - padlina – RDOŚ: odbiór w 24/48 h, Sanepid: 2/7 dni,
   - detergenty – RDOŚ zakazuje, Sanepid i raport je przewidują.
-- *Wariant alternatywny tylko na papierze.* W 12 z 13 punktów identyczny z głównym, z wklejonym słowem „Gnojowica” z raportu dla chlewni.
-- *Streszczenie dla mieszkańców ma 1 stronę* i pomija odory, studnię, gaz i mur.
+- *Wody Polskie nie wydały nowego postanowienia* po trzech dużych uzupełnieniach raportu z lipca–września 2026 r. (w tym po dodaniu studni głębinowej) – ograniczyły się do jednozdaniowego pisma.
 
 // ═══════════════════════════════════════════════════════════
 // STRONA 7: PLAN DZIAŁANIA
