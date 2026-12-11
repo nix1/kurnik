@@ -12,7 +12,7 @@
 
 #set page(
   paper: "a4",
-  margin: (top: 1.6cm, bottom: 1.5cm, x: 1.7cm),
+  margin: (top: 1.45cm, bottom: 1.35cm, x: 1.7cm),
   header: context {
     if counter(page).get().first() > 1 {
       set text(size: 7.5pt, fill: muted)
@@ -47,7 +47,7 @@
 #let zarzut(n, title, body, source) = block(
   breakable: false,
   width: 100%,
-  inset: (y: 7pt),
+  inset: (y: 6pt),
   stroke: (top: 0.4pt + rule),
   grid(
     columns: (18pt, 1fr),
