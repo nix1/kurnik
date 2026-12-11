@@ -1,0 +1,23 @@
+# System
+.DS_Store
+
+# Ciężkie oryginalne akta i binaria źródłowe
+raport_oos/
+5-Sierszeń.pdf
+5-Sierszeń.pdf
+
+# Ciężkie wypakowane PDF-y, obrazy i archiwa w katalogach przetworzonych
+*.pdf
+*.7z
+*.zip
+*.bmp
+*.jpg
+*.jpeg
+*.JPG
+*.png
+*.xlsx
+*.docx
+
+# Zbyt duże wydruki siatek (1-2 MB surowe tabele)
+raport_oos_przetworzone/05_zalaczniki_techniczne_i_dane/uzupelnienie_2026-08-11_odory_bez_redukcji/*_podsumowanie.md
+raport_oos_przetworzone/05_zalaczniki_techniczne_i_dane/zal_18_halas/*/obliczenia_siatka_*.md
