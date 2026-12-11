@@ -1,3 +1,10 @@
+// ─── Dane do uzupełnienia ──────────────────────────────────
+// Adres do doręczeń elektronicznych (e-Doręczenia), format AE:PL-XXXXX-XXXXX-XXXXX-XX.
+// Dopóki jest none, w piśmie widać czerwone pole do uzupełnienia.
+#let ade = none
+// Data pisma, np. "15 grudnia 2026 r."; none = puste miejsce do wpisania ręcznie.
+#let data-pisma = none
+
 #set document(
   title: "Pismo w sprawie ZOS.6220.10.2025.MJ – Burmistrz Wolborza",
   author: "Paweł Sierszeń",
@@ -8,147 +15,181 @@
 #let navy = rgb("#1e3a5f")
 #let rule = rgb("#d1d5db")
 
+#let ade-text = if ade == none {
+  box(fill: rgb("#fee2e2"), outset: (y: 2pt), inset: (x: 3pt))[#text(fill: rgb("#b91c1c"), weight: "bold")[AE:PL-#h(2.4cm) (uzupełnić)]]
+} else { ade }
+
 #set page(
   paper: "a4",
-  margin: (top: 2.0cm, bottom: 2.0cm, left: 2.2cm, right: 2.0cm),
+  margin: (top: 2.0cm, bottom: 2.0cm, left: 2.3cm, right: 2.0cm),
   footer: context {
     set text(size: 8pt, fill: muted)
-    [Dot. sprawy: ZOS.6220.10.2025.MJ · Modrzewek, gm. Wolbórz]
+    [ZOS.6220.10.2025.MJ · Paweł Sierszeń]
     h(1fr)
     [Strona #counter(page).display() z #counter(page).final().first()]
   },
 )
 
 #set text(font: ("Helvetica Neue", "Arial"), size: 10pt, lang: "pl", fill: ink)
-#set par(justify: true, leading: 0.62em, spacing: 0.85em)
-#set list(indent: 8pt, body-indent: 6pt, spacing: 0.45em)
-#set enum(indent: 8pt, body-indent: 6pt, spacing: 0.55em)
+#set par(justify: true, leading: 0.62em, spacing: 0.9em)
+#set list(indent: 4pt, body-indent: 6pt, spacing: 0.6em)
+#set enum(indent: 4pt, body-indent: 6pt, spacing: 0.7em)
 
-#show heading.where(level: 2): it => {
-  v(7pt)
-  block(breakable: false, below: 4pt)[
-    #text(size: 10pt, weight: "bold", fill: navy, it.body)
-  ]
-}
+#show heading.where(level: 2): it => block(breakable: false, above: 14pt, below: 6pt)[
+  #set par(justify: false)
+  #text(size: 10.5pt, weight: "bold", fill: navy, it.body)
+]
+#show heading.where(level: 3): it => block(breakable: false, above: 12pt, below: 5pt)[
+  #set par(justify: false)
+  #text(size: 10pt, weight: "bold", it.body)
+]
 
 // ─── Data i miejscowość ────────────────────────────────────
 #align(right)[
-  Modrzewek, dnia #box(width: 1.4cm, stroke: (bottom: 0.5pt + muted)) grudnia 2026 r.
+  Modrzewek, #if data-pisma == none [dnia #box(width: 1.2cm, stroke: (bottom: 0.5pt + muted)) grudnia 2026 r.] else [#data-pisma]
 ]
 
-#v(10pt)
+#v(8pt)
 
 // ─── Nadawca i adresat ─────────────────────────────────────
 #grid(
   columns: (1fr, 1fr),
   column-gutter: 1.2cm,
   [
-    #text(size: 8.5pt, fill: muted, weight: "medium")[NADAWCA] \
+    #set par(justify: false)
+    #text(size: 8pt, fill: muted, weight: "medium")[NADAWCA] \
     *Paweł Sierszeń* \
     Modrzewek 53a, 97-320 Wolbórz \
-    e-mail: pawelsierszen\@gmail.com \
-    tel.: +48 607 947 496
+    tel. +48 607 947 496 \
+    #text(size: 9pt)[adres do doręczeń elektronicznych:] \
+    #ade-text
   ],
   [
-    #text(size: 8.5pt, fill: muted, weight: "medium")[ADRESAT] \
+    #set par(justify: false)
+    #text(size: 8pt, fill: muted, weight: "medium")[ADRESAT] \
     *Burmistrz Wolborza* \
     Urząd Miejski w Wolborzu \
     pl. Jagiełły 28, 97-320 Wolbórz \
-    #text(size: 9pt, fill: muted)[*(Referat Ochrony Środowiska – do akt sprawy)*]
+    #text(fill: muted)[Referat Ochrony Środowiska]
   ],
 )
 
-#v(12pt)
+#v(10pt)
 
-#block(
-  width: 100%,
-  fill: rgb("#f8fafc"),
-  stroke: (left: 2pt + navy, rest: 0.4pt + rule),
-  inset: (x: 10pt, y: 7pt),
-)[
-  #set par(justify: false, leading: 0.55em)
-  #text(size: 9pt)[
-    *Dotyczy:* postępowania w sprawie wydania decyzji o środowiskowych uwarunkowaniach dla przedsięwzięcia polegającego na budowie 6 kurników (471 000 szt. brojlerów/cykl, 1 884 DJP) na dz. nr 215 i 216/2, obręb 0023 Modrzewek \
-    *Znak sprawy:* *ZOS.6220.10.2025.MJ*
-  ]
+#block(width: 100%, stroke: (left: 2pt + navy), inset: (left: 9pt, y: 3pt))[
+  #set par(justify: false)
+  *Znak sprawy: ZOS.6220.10.2025.MJ* \
+  Postępowanie w sprawie wydania decyzji o środowiskowych uwarunkowaniach dla budowy 6 kurników (471 000 szt. brojlerów w cyklu, 1 884 DJP) na dz. nr 215 i 216/2, obręb 0023 Modrzewek
 ]
 
 #v(10pt)
 
 #align(center)[
-  #text(size: 11pt, weight: "bold", fill: navy)[
-    PISMO W SPRAWIE ISTOTNYCH PRZESZKÓD PRAWNYCH I DOWODOWYCH UNIEMOŻLIWIAJĄCYCH WYDANIE DECYZJI POZYTYWNEJ ORAZ WNIOSEK O UDOSTĘPNIENIE INFORMACJI PUBLICZNEJ
+  #set par(justify: false)
+  #text(size: 12pt, weight: "bold", fill: navy)[
+    Uwagi dotyczące przeszkód w wydaniu decyzji \ oraz wniosek o udostępnienie informacji
   ]
 ]
 
-#v(8pt)
+#v(6pt)
 
 Szanowny Panie Burmistrzu,
 
-w nawiązaniu do pisma z dnia 10 grudnia 2026 r. (znak: ZOS.604.5.2026.MJ), z którego wynika, że postępowanie dowodowe w sprawie ZOS.6220.10.2025.MJ nadal trwa, a obowiązkowe obwieszczenie o 30-dniowym udziale społeczeństwa (art. 33 ust. 1 ustawy z dnia 3 października 2008 r. o udostępnianiu informacji o środowisku i jego ochronie, udziale społeczeństwa w ochronie środowiska oraz o ocenach oddziaływania na środowisko – t.j. Dz.U. 2026 poz. 670, dalej: *ustawa OOŚ*) nie zostało jeszcze opublikowane, jako mieszkaniec sołectwa Modrzewek zwracam uwagę Organu na *siedem zasadniczych przeszkód prawnych i faktycznych* wynikających wprost z akt sprawy oraz rejestrów publicznych.
+w piśmie z 10 grudnia 2026 r. (znak: ZOS.604.5.2026.MJ) Urząd poinformował, że obwieszczenie z art. 33 ust. 1 ustawy z dnia 3 października 2008 r. o udostępnianiu informacji o środowisku i jego ochronie, udziale społeczeństwa w ochronie środowiska oraz o ocenach oddziaływania na środowisko (t.j. Dz.U. 2026 poz. 670, dalej: _ustawa OOŚ_) zostanie opublikowane po zgromadzeniu pełnego materiału dowodowego. Postępowanie dowodowe nadal trwa.
 
-Przeszkody te mają charakter merytoryczny i ustrojowy – nie mogą zostać usunięte w drodze zwykłego sprostowania, a wydanie pozytywnej decyzji środowiskowej przy obecnym stanie akt skutkowałoby jej rażącą wadliwością w rozumieniu art. 7, art. 77 § 1 i art. 80 KPA oraz art. 80–81 ustawy OOŚ.
+Jako mieszkaniec Modrzewka wskazuję poniżej siedem okoliczności wynikających z akt sprawy i rejestrów publicznych. Moim zdaniem nie da się ich usunąć poprawkami redakcyjnymi raportu. Wydanie decyzji bez ich wyjaśnienia naruszałoby art. 7, art. 77 § 1 i art. 80 KPA oraz art. 80–81 ustawy OOŚ.
 
-== 1. Nierozstrzygnięte 23 zarzuty Marszałka Województwa Łódzkiego i zapowiedź obligatoryjnej odmowy pozwolenia zintegrowanego (IPPC)
+== 1. Opinia Marszałka Województwa Łódzkiego – 23 nierozstrzygnięte zastrzeżenia
 
-W dniu 26 listopada 2026 r. – już *po* wydaniu uzgodnień i opinii przez RZGW, RDOŚ oraz PPIS – do akt wpłynęła opinia Marszałka Województwa Łódzkiego z dnia 25 listopada 2026 r. (znak: KLSIV.7220.57.2025.KM), zawierająca *23 szczegółowe zastrzeżenia* (m.in. całkowite pominięcie *BAT 32* dla brojlerów i błędne powołanie *BAT 31* dla kur niosek, sprzeczność BAT 28 z BAT 31, przekroczenie BAT-AEL dla amoniaku, błędy w modelowaniu odorów i kumulacji). Organ właściwy do wydania pozwolenia zintegrowanego wprost wskazał (str. 9 opinii), że przy obecnych założeniach inwestycja nie spełnia wymogów Konkluzji BAT (Decyzja wykonawcza Komisji (UE) 2017/302), co skutkowałoby *obligatoryjną odmową wydania pozwolenia zintegrowanego* (art. 186 pkt 2 w zw. z art. 204 ust. 1 Prawa ochrony środowiska). Z uwagi na późniejszy wpływ opinii Marszałka żaden z organów uzgadniających (RDOŚ, RZGW, PPIS) nie mógł się do tych ustaleń odnieść.
+Opinia Marszałka z 25 listopada 2026 r. (znak: KLSIV.7220.57.2025.KM) wpłynęła 26 listopada 2026 r., już po wydaniu uzgodnień i opinii RZGW, RDOŚ i PPIS. Organy te nie mogły się więc do niej odnieść. Opinia zawiera 23 zastrzeżenia, m.in.:
+- pominięcie konkluzji *BAT 32* (brojlery) i powołanie *BAT 31* (kury nioski) oraz sprzeczność BAT 28 z BAT 31,
+- błędy w obliczeniu emisji amoniaku – po korekcie wskazanej przez Marszałka wskaźnik wynosi 0,081 kg/szt./rok, czyli więcej niż przyjęte w raporcie 0,08 kg (s. 4 opinii),
+- błędy w modelowaniu odorów i brak oceny kumulacji,
+- brak lokalizacji stanowisk pomiarowych – wg Marszałka ich brak „będzie skutkował odmową wydania pozwolenia zintegrowanego”.
 
-== 2. Obligatoryjna przesłanka odmowy wydania DŚU z art. 81 ust. 3 ustawy OOŚ (zły stan JCWP Moszczanka Właściwa)
+Marszałek przypomina też (s. 9), że niespełnienie najlepszych dostępnych technik lub niedotrzymanie standardów jakości środowiska „obliguje organ właściwy do udzielenia pozwolenia zintegrowanego do odmowy jego udzielenia” (art. 204 ust. 1 Prawa ochrony środowiska; decyzja wykonawcza Komisji (UE) 2017/302).
 
-Zarówno z raportu OOŚ (str. 28–31), jak i z uzgodnienia Dyrektora RZGW w Warszawie z dnia 17 lipca 2026 r. wynika, że inwestycja położona jest w zlewni jednolitej części wód powierzchniowych *JCWP RW200010254649 Moszczanka Właściwa*, znajdującej się w *złym stanie wód*, zagrożonej nieosiągnięciem celów środowiskowych m.in. z powodu presji związków *azotu, fosforu i BZT#sub[5]*. Planowane odprowadzanie ok. *15 000 m³/rok* niepodczyszczonych i nieretencjonowanych wód opadowych z ok. 2,5 ha powierzchni uszczelnionych w bezpośrednim sąsiedztwie rowu melioracyjnego (4 m od hal) oraz depozycja *37,7 Mg/rok amoniaku* stanowią bezpośrednie ryzyko pogorszenia stanu tych wód (naruszenie art. 56, 59 i 61 Prawa wodnego). W świetle *art. 81 ust. 3 ustawy OOŚ* organ właściwy *odmawia* wydania zgody na realizację przedsięwzięcia, jeżeli z oceny wynika, że może ono spowodować nieosiągnięcie celów środowiskowych, a w przypadku prywatnej fermy przemysłowej brak jest przesłanek do zastosowania odstępstwa z art. 68 Prawa wodnego (brak nadrzędnego interesu publicznego).
+== 2. Zły stan wód JCWP Moszczanka Właściwa – art. 81 ust. 3 ustawy OOŚ
 
-== 3. Przekroczenie progu Zakładu o Zwiększonym Ryzyku poważnej awarii przemysłowej (ZZR – 50 Mg LPG, art. 248 POŚ)
+Z raportu (s. 28–31) i uzgodnienia RZGW z 17 lipca 2026 r. wynika, że inwestycja leży w zlewni *JCWP RW200010254649 Moszczanka Właściwa*, która jest w złym stanie i jest zagrożona nieosiągnięciem celów środowiskowych, m.in. z powodu presji azotu, fosforu i BZT#sub(typographic: false, size: 0.75em)[5].
 
-Inwestycja obejmuje *19 zbiorników naziemnych LPG po 6 700 l każdy* (łączna pojemność wodna: *127 300 l*). W raporcie wykazano masę gazu 48,654 Mg (tuż poniżej progu 50 Mg) wyłącznie poprzez przyjęcie sztucznie zaniżonego napełnienia *70%*. Zgodnie z przepisami dozorowymi maksymalne techniczne napełnienie zbiorników LPG wynosi *85%*, co daje *ok. 59,08 Mg gazu LPG* (ponad próg *50 Mg* określony dla Zakładów o Zwiększonym Ryzyku w rozporządzeniu MR z dnia 29 stycznia 2016 r., Dz.U. 2016 poz. 138, i art. 248 POŚ) – i to bez uwzględnienia reguły sumowania ze zbiornikiem oleju napędowego 5 m³. Jednocześnie dla obiektu o powierzchni zabudowy ponad 2,35 ha i 19 zbiornikach LPG nie zapewniono wymaganej wody przeciwpożarowej (wydajność projektowanej studni 9 m³/h to zaledwie 2,5 dm³/s wobec wymogu 10–20 dm³/s, brak zbiornika ppoż.).
+Inwestor planuje odprowadzać ok. *15 000 m³ wód opadowych rocznie* z ok. 2,5 ha powierzchni uszczelnionych – bez podczyszczania i retencji – w pobliżu rowu melioracyjnego oddalonego o 4 m od hal. Do tego dochodzi depozycja części z 37,7 Mg amoniaku emitowanego rocznie. Zagraża to osiągnięciu celów środowiskowych z art. 56 Prawa wodnego.
 
-== 4. Wewnętrznie sprzeczna sentencja wiążącego postanowienia RDOŚ w Łodzi z 29 października 2026 r. (WOOŚ.4221.146.2025.MŁo.10)
+Zgodnie z art. 81 ust. 3 ustawy OOŚ organ *odmawia* zgody na realizację przedsięwzięcia, które może spowodować nieosiągnięcie celów środowiskowych, chyba że zachodzą przesłanki z art. 68 Prawa wodnego. Prywatna ferma towarowa nie realizuje nadrzędnego interesu publicznego, więc odstępstwo z art. 68 nie ma zastosowania.
 
-Wiążące uzgodnienie RDOŚ obarczone jest wewnętrznymi sprzecznościami uniemożliwiającymi jego bezpośrednie przeniesienie do decyzji środowiskowej:
-- w *pkt I.1* uzgodniono realizację *sześciu* budynków inwentarskich, natomiast w *pkt III.1* nałożono warunek wykonania *„czterech budynków inwentarskich”*;
-- w *pkt II.28* zakazano nocnej pracy wentylatorów szczytowych, podczas gdy uzasadnienie na *str. 9* zakłada ich pracę ciągłą w porze dnia i nocy;
-- w *pkt III.7* pominięto zachodni ekran akustyczny o długości 42,6 m (Ekran nr 6), mimo że stanowił on element obliczeń akustycznych;
-- w całym 14-stronicowym postanowieniu ani razu nie oceniono wariantowania przedsięwzięcia (art. 66 ust. 1 pkt 5–7 OOŚ).
+== 3. Gaz LPG – próg zakładu o zwiększonym ryzyku (50 Mg)
 
-== 5. Nierozwiązywalna kolizja warunków PPIS, RDOŚ i RZGW w zakresie gospodarki pomiotem (6 594–8 007 Mg/rok) oraz wady umowy (Zał. 13)
+Inwestycja obejmuje *19 zbiorników LPG po 6 700 l* (razem 127 300 l). Raport (s. 127) podaje 48,654 Mg gazu, czyli tuż poniżej progu 50 Mg. Wynik ten uzyskano, przyjmując napełnienie zbiorników tylko w 70%.
 
-Organy współdziałające zajęły wzajemnie wykluczające się stanowiska co do postępowania z ok. 6 594–8 007 Mg/rok pomiotu kurzego (198–215 Mg N/rok):
-- *RZGW* (pkt I.22 postanowienia z 17.07.2026 r.) zakazało nawożenia pól (wobec braku chętnych rolników) i nakazało 100% przekazywania do biogazowni; ponadto po trzech istotnych uzupełnieniach raportu z VII–IX 2026 r. (w tym wprowadzeniu studni głębinowej) RZGW nie wydało nowego postanowienia, poprzestając na jednozdaniowym piśmie z 16.10.2026 r. (naruszenie art. 77 ust. 3 OOŚ i art. 106 § 5 KPA);
-- *PPIS* (str. 7 opinii z 06.11.2026 r.) *kategorycznie zakazał* magazynowania obornika w budynkach kurników, podczas gdy *RDOŚ* (pkt II.17) takie magazynowanie dopuścił, a inwestor w piśmie z 25.09.2026 r. odmówił rezygnacji z tego rozwiązania;
-- przedłożona umowa przedwstępna zbycia nawozu (Zał. 13 z 25.11.2025 r., z odręcznym wpisem 9000 Mg/rok) nie spełnia wymogów *art. 3 ust. 3 ustawy o nawozach i nawożeniu* – nie zawiera okresu obowiązywania (`od ... do ...`), rodzaju nawozu, zawartości azotu (`- kg/t`) ani formy rozliczenia.
+Dopuszczalne napełnienie zbiorników LPG wynosi 85%, co daje *ok. 59 Mg gazu* – powyżej progu 50 Mg dla zakładu o zwiększonym ryzyku (art. 248 Prawa ochrony środowiska; rozporządzenie Ministra Rozwoju z 29 stycznia 2016 r., Dz.U. 2016 poz. 138). O kwalifikacji zakładu decyduje ilość substancji, która może się w nim znajdować, a nie deklarowany sposób eksploatacji.
 
-== 6. Przekroczenie normy hałasu we własnych obliczeniach LEQ inwestora oraz pominięcie chronionej zabudowy
+Jednocześnie dla 2,35 ha hal i 19 zbiorników gazu nie zapewniono wody do gaszenia pożaru: deklarowane 9 m³/h ze studni to ok. 2,5 dm³/s, wobec wymaganych 10–20 dm³/s. Zbiornika przeciwpożarowego nie zaprojektowano.
 
-We własnych wydrukach obliczeń akustycznych inwestora (Zał. 18a i Zał. 18c, Pkt 1 – granica dz. nr *216/3*, zabudowa mieszkaniowa jednorodzinna) wykazano *przekroczenie dopuszczalnego poziomu hałasu w porze dnia: 50,1 dB przy normie 50,0 dB* (rozporządzenie MŚ z 14.06.2007 r., t.j. Dz.U. 2014 poz. 112). Ponadto w modelu akustycznym pominięto:
-- działki nr *116/3 i 116/4* (położone bezpośrednio na wschód, naprzeciwko 24 wentylatorów szczytowych 89 dB), mimo że w opinii akustycznej Burmistrza Wolborza z 24.07.2025 r. (str. 2) zakwalifikowano je do terenów o normie *50/40 dB*;
-- planowane osiedle mieszkaniowe *„Osada Modrzewek”* (dz. 219/1–219/8, 220/1), dla którego decyzje WZ wydano przed złożeniem wniosku o kurniki;
-- nowy budynek mieszkalny na sąsiedniej dz. *213/5* (pozwolenie na budowę nr *173/2024* z 10.04.2024 r., znak: GBR.6740.135.2024.JA).
+== 4. Sprzeczności w postanowieniu RDOŚ w Łodzi z 29 października 2026 r. (WOOŚ.4221.146.2025.MŁo.10)
 
-== 7. Brak w analizie skumulowanej udokumentowanych ferm drobiu oraz nieprawdziwy status chlewni na dz. 214 (dane RWDZ GUNB)
+Postanowienia RDOŚ nie da się przenieść do decyzji bez rozstrzygnięcia sprzeczności w samej sentencji:
+- pkt I.1 dotyczy *sześciu* budynków inwentarskich, a pkt III.1 nakazuje wykonać *„cztery budynki inwentarskie”*;
+- pkt II.28 zakazuje nocnej pracy wentylatorów szczytowych, a uzasadnienie (s. 9) zakłada ich pracę ciągłą w dzień i w nocy;
+- pkt III.7 pomija zachodni ekran akustyczny o długości 42,6 m (ekran nr 6), który był częścią obliczeń akustycznych;
+- postanowienie w ogóle nie odnosi się do wariantów przedsięwzięcia (art. 66 ust. 1 pkt 5–7 ustawy OOŚ).
 
-Z publicznego Rejestru Wniosków, Decyzji i Zgłoszeń (*RWDZ GUNB*, stan na 10.12.2026 r.) wynikają fakty pominięte lub przedstawione niezgodnie z prawdą w raporcie OOŚ (naruszenie art. 66 ust. 1 pkt 3b OOŚ i art. 77 § 1 KPA):
-- w raporcie całkowicie pominięto istniejącą dużą fermę brojlerów w sąsiednim *Stanisławowie* (~500 m, dz. 210–213 obr. 0028, pozwolenie na budowę nr *479/2020* z 01.07.2020 r., znak: GBR.6740.348.2020.JA, kubatura *13 940 m³*) oraz drugi obiekt drobiarski w samym *Modrzewku* (dz. 191/9, 198/3 obr. 0023, pozwolenie na budowę nr *451/2023* z 22.09.2023 r., znak: GBR.6740.379.2023.JA, kubatura 1 489 m³);
-- twierdzenie raportu, że sąsiednia chlewnia inwestora na *dz. 214* (DŚU z 17.05.2018 r., znak: RB.6220.6.19.2017.MJ) *„jest w trakcie realizacji”*, jest sprzeczne z rejestrem GUNB: wniosek inwestora nr *GBR.6740.810.2019.JA* z 30.08.2019 r. dotyczący dz. 214 (kubatura 7 950 m³) został pozostawiony *bez rozpatrzenia* (po nieuzupełnionym wezwaniu z 12.09.2019 r.), a do 10.12.2026 r. nie wydano żadnego pozwolenia na budowę tej chlewni. Oznacza to, że 6-letni termin ważności DŚU z 2018 r. (art. 72 ust. 3 ustawy OOŚ) upłynął w czerwcu 2024 r.
+== 5. Pomiot kurzy (6 594–8 007 Mg rocznie) – sprzeczne warunki organów i niekompletna umowa
 
-#v(4pt)
+Organy współdziałające zajęły wykluczające się stanowiska co do postępowania z pomiotem (198–215 Mg azotu rocznie):
+- *RZGW* (pkt I.22 postanowienia z 17.07.2026 r.) zakazało nawożenia pól i nakazało przekazywanie całości do biogazowni;
+- *PPIS* (opinia z 06.11.2026 r., s. 7) zakazał magazynowania obornika w kurnikach;
+- *RDOŚ* (pkt II.17) takie magazynowanie dopuścił, a inwestor w piśmie z 25.09.2026 r. odmówił rezygnacji z niego.
+
+Po trzech uzupełnieniach raportu z lipca–września 2026 r., w tym po dodaniu studni głębinowej, RZGW nie wydało nowego postanowienia uzgadniającego. Ograniczyło się do jednozdaniowego pisma z 16.10.2026 r.
+
+Jedyna umowa na odbiór pomiotu (zał. 13, umowa przedwstępna z biogazownią z 25.11.2025 r., z odręcznym wpisem „9000 Mg/rok”) ma puste kluczowe pola: okres obowiązywania, rodzaj nawozu, zawartość azotu i formę rozliczenia. Nie dowodzi więc, że odbiór pomiotu jest zapewniony.
+
+== 6. Hałas – przekroczenie normy w obliczeniach inwestora i pominięta zabudowa
+
+Wydruki obliczeń akustycznych inwestora (zał. 18a i 18c, punkt 1 – granica dz. nr 216/3, zabudowa jednorodzinna) wykazują w porze dnia *50,1 dB przy dopuszczalnych 50,0 dB* (rozporządzenie Ministra Środowiska z 14 czerwca 2007 r., t.j. Dz.U. 2014 poz. 112). W modelu pominięto ponadto:
+- dz. nr 116/3 i 116/4, położone naprzeciwko 24 wentylatorów szczytowych (89 dB) – w opinii akustycznej Burmistrza z 24.07.2025 r. (s. 2) zaliczone do terenów o normie 50/40 dB;
+- osiedle „Osada Modrzewek” (dz. 219/1–219/8, 220/1), dla którego warunki zabudowy wydano przed złożeniem wniosku o kurniki;
+- budynek mieszkalny na dz. 213/5 (pozwolenie na budowę nr 173/2024 z 10.04.2024 r., znak: GBR.6740.135.2024.JA).
+
+== 7. Kumulacja – pominięte fermy drobiu i nieaktualny status chlewni na dz. 214
+
+Z Rejestru Wniosków, Decyzji i Zgłoszeń GUNB (stan na 10.12.2026 r.) wynika, że raport pomija lub błędnie przedstawia obiekty istotne dla oceny oddziaływań skumulowanych (art. 66 ust. 1 ustawy OOŚ, art. 77 § 1 KPA):
+- fermę brojlerów w *Stanisławowie*, ok. 500 m od inwestycji (dz. 210–213, obręb 0028; pozwolenie na budowę nr 479/2020 z 01.07.2020 r., znak: GBR.6740.348.2020.JA; kubatura 13 940 m³);
+- obiekt drobiarski w Modrzewku (dz. 191/9 i 198/3, obręb 0023; pozwolenie na budowę nr 451/2023 z 22.09.2023 r., znak: GBR.6740.379.2023.JA; kubatura 1 489 m³);
+- chlewnię inwestora na *dz. 214* (decyzja środowiskowa z 17.05.2018 r., znak: RB.6220.6.19.2017.MJ), którą raport opisuje jako „w trakcie realizacji”. Tymczasem wniosek o pozwolenie na budowę (GBR.6740.810.2019.JA z 30.08.2019 r.) pozostawiono bez rozpatrzenia, a do 10.12.2026 r. nie wydano żadnego pozwolenia. Sześcioletni termin z art. 72 ust. 3 ustawy OOŚ upłynął więc w 2024 r., a decyzja z 2018 r. nie może być podstawą realizacji tej chlewni.
+
+#v(2pt)
 #line(length: 100%, stroke: 0.5pt + rule)
 
 == Wnioski
 
-Mając na uwadze powyższe, wnoszę o:
-+ *Uwzględnienie wskazanych wyżej przeszkód prawnych i dowodowych w toku prowadzonego postępowania* – w tym w szczególności rozważenie odmowy wydania decyzji środowiskowej na podstawie *art. 81 ust. 3 ustawy OOŚ*, a w przypadku dalszego procedowania – uprzednie wyjaśnienie wszystkich 23 zastrzeżeń Marszałka Województwa Łódzkiego, usunięcie sprzeczności między RDOŚ, PPIS i RZGW oraz *ponowienie uzgodnień* przez RDOŚ i RZGW w formie nowych postanowień przed ogłoszeniem udziału społeczeństwa.
-+ *Zastrzegam*, że szczegółowe uwagi i wnioski merytoryczne mieszkańców oraz wniosek o przeprowadzenie *rozprawy administracyjnej otwartej dla społeczeństwa (art. 36 ustawy OOŚ)* zostaną złożone w ustawowym 30-dniowym terminie po publikacji obwieszczenia z *art. 33 ust. 1 ustawy OOŚ*.
-+ *Na podstawie art. 67 ust. 1 ustawy z dnia 27 marca 2003 r. o planowaniu i zagospodarowaniu przestrzennym oraz ustawy o dostępie do informacji publicznej wnoszę ponadto o udostępnienie (drogą elektroniczną na adres pawelsierszen\@gmail.com):*
-  - informacji, czy Burmistrz Wolborza wydał kiedykolwiek postanowienie w trybie *art. 72 ust. 4 ustawy OOŚ* przedłużające z 6 do 10 lat ważność decyzji o środowiskowych uwarunkowaniach z dnia 17.05.2018 r. (znak: RB.6220.6.19.2017.MJ) dla chlewni na dz. 214 w Modrzewku;
-  - wyciągu z jawnego *rejestru decyzji o warunkach zabudowy (WZ)* wydanych w latach 2020–2026 dla działek położonych w obrębie 0023 Modrzewek (w szczególności dla działek: 219/1–219/8, 220/1–220/4, 216/3–216/5, 116/3–116/4, 213/5, 214, 215, 216/2).
+Wnoszę o:
++ uwzględnienie powyższych okoliczności w postępowaniu, w tym rozważenie odmowy wydania decyzji na podstawie art. 81 ust. 3 ustawy OOŚ;
++ w razie dalszego prowadzenia postępowania – przed ogłoszeniem udziału społeczeństwa:
+  - wyjaśnienie wszystkich 23 zastrzeżeń Marszałka Województwa Łódzkiego,
+  - usunięcie sprzeczności między stanowiskami RDOŚ, PPIS i RZGW,
+  - ponowne wystąpienie do RDOŚ i RZGW o uzgodnienie warunków realizacji przedsięwzięcia w zakresie zmienionym uzupełnieniami.
 
-#v(18pt)
+Szczegółowe uwagi oraz wniosek o przeprowadzenie rozprawy administracyjnej otwartej dla społeczeństwa (art. 36 ustawy OOŚ) złożę w terminie 30 dni od publikacji obwieszczenia z art. 33 ust. 1 ustawy OOŚ.
+
+== Wniosek o udostępnienie informacji
+
+Na podstawie art. 8 ust. 1 ustawy OOŚ, art. 67 ustawy z dnia 27 marca 2003 r. o planowaniu i zagospodarowaniu przestrzennym oraz ustawy z dnia 6 września 2001 r. o dostępie do informacji publicznej wnoszę o udostępnienie:
++ informacji, czy Burmistrz Wolborza wydał postanowienie na podstawie art. 72 ust. 4 ustawy OOŚ przedłużające z 6 do 10 lat termin z art. 72 ust. 3 dla decyzji o środowiskowych uwarunkowaniach z 17.05.2018 r. (znak: RB.6220.6.19.2017.MJ) – chlewnia na dz. 214 w Modrzewku;
++ wyciągu z rejestru decyzji o warunkach zabudowy wydanych w latach 2020–2026 dla działek w obrębie 0023 Modrzewek, w szczególności dz. nr 116/3–116/4, 213/5, 214, 215, 216/2, 216/3–216/5, 219/1–219/8 i 220/1–220/4.
+
+Informacje proszę przekazać na mój adres do doręczeń elektronicznych: \
+#ade-text
+
+#v(16pt)
 
 #align(right)[
   #block(breakable: false, width: 6.5cm)[
-    Z poważaniem,
-    #v(24pt)
+    #set par(justify: false)
+    Z poważaniem
+    #v(26pt)
     #line(length: 100%, stroke: (dash: "dotted", thickness: 0.6pt, paint: muted))
-    #v(-4pt)
-    #align(center)[#text(size: 8.5pt, fill: muted)[*(Paweł Sierszeń)*]]
+    #v(-5pt)
+    #align(center)[#text(size: 9pt, fill: muted)[Paweł Sierszeń]]
   ]
 ]
