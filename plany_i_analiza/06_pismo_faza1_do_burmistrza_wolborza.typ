@@ -1,9 +1,9 @@
 // ─── Dane do uzupełnienia ──────────────────────────────────
 // Adres do doręczeń elektronicznych (e-Doręczenia), format AE:PL-XXXXX-XXXXX-XXXXX-XX.
 // Dopóki jest none, w piśmie widać czerwone pole do uzupełnienia.
-#let ade = none
+#let ade = "AE:PL-21613-13734-TUJIJ-28"
 // Data pisma, np. "15 grudnia 2026 r."; none = puste miejsce do wpisania ręcznie.
-#let data-pisma = none
+#let data-pisma = "11 grudnia 2026 r."
 
 #set document(
   title: "Pismo w sprawie ZOS.6220.10.2025.MJ – Burmistrz Wolborza",
@@ -174,12 +174,9 @@ Szczegółowe uwagi oraz wniosek o przeprowadzenie rozprawy administracyjnej otw
 
 == Wniosek o udostępnienie informacji
 
-Na podstawie art. 8 ust. 1 ustawy OOŚ, art. 67 ustawy z dnia 27 marca 2003 r. o planowaniu i zagospodarowaniu przestrzennym oraz ustawy z dnia 6 września 2001 r. o dostępie do informacji publicznej wnoszę o udostępnienie:
-+ informacji, czy Burmistrz Wolborza wydał postanowienie na podstawie art. 72 ust. 4 ustawy OOŚ przedłużające z 6 do 10 lat termin z art. 72 ust. 3 dla decyzji o środowiskowych uwarunkowaniach z 17.05.2018 r. (znak: RB.6220.6.19.2017.MJ) – chlewnia na dz. 214 w Modrzewku;
-+ wyciągu z rejestru decyzji o warunkach zabudowy wydanych w latach 2020–2026 dla działek w obrębie 0023 Modrzewek, w szczególności dz. nr 116/3–116/4, 213/5, 214, 215, 216/2, 216/3–216/5, 219/1–219/8 i 220/1–220/4.
+Na podstawie art. 8 ust. 1 ustawy OOŚ oraz ustawy z dnia 6 września 2001 r. o dostępie do informacji publicznej wnoszę o udostępnienie informacji, czy Burmistrz Wolborza wydał postanowienie na podstawie art. 72 ust. 4 ustawy OOŚ przedłużające z 6 do 10 lat termin z art. 72 ust. 3 dla decyzji o środowiskowych uwarunkowaniach z 17.05.2018 r. (znak: RB.6220.6.19.2017.MJ) – chlewnia na dz. 214 w Modrzewku.
 
-Informacje proszę przekazać na mój adres do doręczeń elektronicznych: \
-#ade-text
+Informację proszę przekazać na mój adres do doręczeń elektronicznych: *#ade-text*.
 
 #v(16pt)
 
