@@ -39,37 +39,140 @@
 
 #v(4pt)
 
+#let aku = json("assets/zal_4_dane_akustyczne.json")
+
 === 1. Wycinek oryginalnej mapy z akt sprawy (zał. 18c, wys. 4 m, pora dnia – kumulacja)
 
 #grid(
-  columns: (61%, 1fr),
+  columns: (48%, 1fr),
   column-gutter: 10pt,
   align: top,
   box(stroke: 0.7pt + black, image("assets/zal_18c_4m_wycinek.png", width: 100%)),
   [
-    #set text(size: 9.4pt)
-    #set par(leading: 0.6em, spacing: 0.65em)
-    Wycinek bez ingerencji w treść mapy z pliku #mono("mapa halasu pora dnia kumulacja modrzewek 4 m.bmp") (zał. 18c do raportu).
+    #set text(size: 8.9pt)
+    #set par(leading: 0.54em, spacing: 0.5em)
+    Wycinek bez ingerencji w treść mapy z pliku #text(font: "DejaVu Sans Mono", size: 0.82em)[mapa halasu pora dnia kumulacja modrzewek 4 m.bmp] (zał. 18c do raportu).
 
     *Co wynika z oryginalnej mapy:*
-    - *Nakładanie etykiet „61” i „49.31”* przy północno-wschodnim narożniku dz. nr 216/3 (pod halą B-6): etykieta punktu kontrolnego *Lp. 1* (X~=~588,5, Y~=~431,0; *50,1 dB*) nachodzi na etykietę *Lp. 6* (X~=~580,2, Y~=~430,7; *49,3 dB*).
+    - *Ukryty wynik 50,1 dB (zlepki „61” i „49.31”):* w modelu są tylko *32 punkty* i wszystkie wartości mają *jedno* miejsce po przecinku; w narożniku NE dz. 216/3 etykieta *Lp. 6* (`49,3 dB`) przysłoniła początek etykiety oddalonego o 8,3 m *Lp. 1* (`50,1 dB`), zostawiając samą cyfrę „1” – przez co przekroczenie 50,1 dB jest na mapie niewidoczne (zob. zbliżenie niżej).
     - *Czerwona izofona 50 dB* wchodzi bezpośrednio na widoczny już na podkładzie ewidencyjnym inwestora pas wydzielonych działek „Osady Modrzewek” na wschód od hal B-1–B-6.
-    - *Brak punktów kontrolnych na działkach osiedla:* punkty *Lp. 25* (44,3 dB) i *Lp. 26* (43,7 dB) umieszczono na samej górze kadru – po północnej stronie drogi nr 287, poza północnym krańcem osiedla; punkty *Lp. 20–21* (44,2–44,4 dB) leżą ok. 160 m dalej na wschód.
+    - *Brak punktów kontrolnych na działkach osiedla:* *Lp. 25* (44,3 dB) i *Lp. 26* (43,7 dB) leżą na samej górze kadru – za drogą nr 287; *Lp. 20–21* (44,2–44,4 dB) ok. 160 m dalej na wschód.
   ],
 )
 
-#v(6pt)
+#v(3pt)
+
+// ─── Zbliżenie porównawcze 1:1 (ta sama skala, ten sam kadr i kolory LEQ 6f) ───
+#block(width: 100%, stroke: 0.5pt + luma(165), fill: luma(249), inset: (x: 7pt, y: 5pt), breakable: false)[
+  #set par(justify: false)
+  #text(size: 8.6pt, weight: "bold")[Porównanie w tej samej skali i kolorystyce (narożnik NE dz. nr 216/3, kadr 120 × 77,5 m)]
+  #v(3.5pt)
+  #let (lx0, lx1, ly0, ly1) = aku.zoom_bbox
+  #let pw = 72.5mm
+  #let sc = pw / (lx1 - lx0)
+  #let ph = (ly1 - ly0) * sc
+  #let Q(p) = ((p.at(0) - lx0) * sc, (ly1 - p.at(1)) * sc)
+  #let qpoly(pts, ..a) = place(top + left, polygon(..a, ..pts.map(Q)))
+  #let qtxt(x, y, t, w: 30mm, al: center) = {
+    let (px, py) = Q((x, y))
+    place(top + left, dx: if al == center { px - w / 2 } else { px }, dy: py - 2.6mm,
+      box(width: w, height: 5.2mm, align(al + horizon, t)))
+  }
+  #let etykieta-leq(x, y, nr, val, alarm: false) = {
+    let (px, py) = Q((x, y))
+    place(top + left, dx: px, dy: py, stack(
+      spacing: 0pt,
+      box(fill: white, stroke: if alarm { 0.5pt + rgb("#ff0000") } else { 0.3pt + luma(140) }, inset: (x: 2.2pt, y: 1pt),
+        text(size: 6pt, font: "Arial", weight: "bold", fill: if alarm { rgb("#cc0000") } else { black })[#nr]),
+      box(fill: if alarm { rgb("#ffdede") } else { rgb("#00ff00") }, stroke: if alarm { 0.6pt + rgb("#ff0000") } else { none }, inset: (x: 2.2pt, y: 1.2pt),
+        text(size: 6.2pt, font: "Arial", weight: if alarm { "bold" } else { "regular" }, fill: if alarm { rgb("#b80000") } else { black })[#val]),
+    ))
+  }
+  #grid(
+    columns: (pw, pw),
+    column-gutter: 1fr,
+    align: top,
+    // Lewy panel: oryginalny wycinek BMP w dokładnie tej samej skali
+    align(center, stack(
+      spacing: 3pt,
+      box(width: pw, height: ph, stroke: 0.6pt + black, clip: true,
+        image("assets/zal_18c_4m_zoom_lp1_lp6.png", width: pw, height: ph)),
+      text(size: 7.4pt, fill: szary)[*Oryginał z mapy (zał. 18c):* etykieta pkt 6 („49.3”) zakrywa początek pkt 1 („50.1”) → *„61” / „49.31”*],
+    )),
+    // Prawy panel: odtworzenie wektorowe 1:1 w natywnym układzie LEQ 6f i identycznych kolorach
+    align(center, stack(
+      spacing: 3pt,
+      box(width: pw, height: ph, stroke: 0.6pt + black, fill: white, clip: true, {
+        set text(size: 6pt, font: "Arial", hyphenate: false)
+        // Delikatna siatka co 20 m w natywnym układzie LEQ
+        for gx in (520, 540, 560, 580, 600, 620) {
+          let (px, _) = Q((gx, ly0))
+          place(top + left, dx: px, line(length: ph, angle: 90deg, stroke: 0.25pt + luma(225)))
+        }
+        for gy in (400, 420, 440, 460) {
+          let (_, py) = Q((lx0, gy))
+          place(top + left, dy: py, line(length: pw, stroke: 0.25pt + luma(225)))
+        }
+        // Hala B-6 (dokładny kolor LEQ: #008080)
+        qpoly(aku.hala6_leq, fill: rgb("#008080"), stroke: 0.5pt + black)
+        // Źródła punktowe (wentylatory: żółte koła z czerwoną obwódką jak w LEQ)
+        for f in aku.fans_leq_zoom {
+          let (px, py) = Q(f)
+          place(top + left, dx: px - 1.35mm, dy: py - 1.35mm, circle(radius: 1.35mm, fill: rgb("#ffff00"), stroke: 0.65pt + rgb("#ff0000")))
+        }
+        // Izofony w dokładnych kolorach LEQ: 60 dB (#800000), 55 dB (#0000ff), 50 dB (#ff0000)
+        for seg in aku.izo60_leq_zoom {
+          place(top + left, line(start: Q(seg.at(0)), end: Q(seg.at(1)), stroke: 0.75pt + rgb("#800000")))
+        }
+        for seg in aku.izo55_leq_zoom {
+          place(top + left, line(start: Q(seg.at(0)), end: Q(seg.at(1)), stroke: 0.95pt + rgb("#0000ff")))
+        }
+        for seg in aku.izo50_leq_zoom {
+          place(top + left, line(start: Q(seg.at(0)), end: Q(seg.at(1)), stroke: 1.25pt + rgb("#ff0000")))
+        }
+        // Ekrany nr 1 i 2 (kolor niebieski LEQ: #0000ff)
+        for e in aku.ekrany {
+          if e.nr in (1, 2) {
+            qpoly(e.leq, fill: rgb("#0000ff"), stroke: 1.3pt + rgb("#0000ff"))
+          }
+        }
+        // Kropki punktów kontrolnych (białe z czarną obwódką dokładnie jak w LEQ)
+        for (x, y) in ((540.3, 429.4), (580.2, 430.7), (588.5, 431.0)) {
+          let (px, py) = Q((x, y))
+          place(top + left, dx: px - 0.95mm, dy: py - 0.95mm, circle(radius: 0.95mm, fill: white, stroke: 0.7pt + black))
+        }
+        // Etykiety rozdzielone (bez nakładania!) z liniami odniesienia do dokładnych kropek
+        etykieta-leq(531.0, 426.0, [2], [37,9])
+        // Lp. 6 przesunięta lekko w lewo-dół z linią odniesienia do kropki (580.2, 430.7)
+        place(top + left, line(start: Q((580.2, 430.7)), end: Q((571.5, 421.0)), stroke: 0.45pt + black))
+        etykieta-leq(556.0, 421.0, [6], [49,3])
+        // Lp. 1 przesunięta lekko w prawo-dół z linią odniesienia do kropki (588.5, 431.0)
+        place(top + left, line(start: Q((588.5, 431.0)), end: Q((597.5, 424.5)), stroke: 0.55pt + rgb("#cc0000")))
+        etykieta-leq(597.5, 427.5, [1], [50,1], alarm: true)
+
+        // Dyskretne opisy izofon i odległości 8,3 m
+        qtxt(580.5, 436.2, box(fill: rgb(255, 255, 255, 225), inset: 0.6pt, text(size: 5.2pt, weight: "bold")[8,3 m]))
+        qtxt(628.0, 404.0, box(fill: white, inset: 0.6pt, text(size: 5.5pt, fill: rgb("#ff0000"), weight: "bold")[50 dB]))
+        qtxt(616.5, 455.5, box(fill: white, inset: 0.6pt, text(size: 5.5pt, fill: rgb("#0000ff"))[55 dB]))
+        qtxt(596.0, 456.5, box(fill: white, inset: 0.6pt, text(size: 5.5pt, fill: rgb("#800000"))[60 dB]))
+      }),
+      text(size: 7.4pt, fill: szary)[*Rozdzielony układ ze współrzędnych LEQ 6f:* *Lp. 6* = 49,3 dB i *Lp. 1* = *50,1 dB* (odległość 8,3 m)],
+    )),
+  )
+]
+
+#v(4pt)
 
 === 2. Ekrany akustyczne (wys. 5 m) przy dz. nr 216/3 – zestawienie z akt sprawy
 
 #v(2pt)
 
 #[
-#set text(size: 9.3pt)
-#set par(justify: false, leading: 0.55em)
+#set text(size: 9.0pt)
+#set par(justify: false, leading: 0.52em)
 #table(
-  columns: (24%, 26%, 25%, 25%),
-  inset: (x: 6pt, y: 4.5pt),
+  columns: (24%, 26%, 24%, 26%),
+  inset: (x: 5.5pt, y: 3.6pt),
   stroke: 0.4pt + luma(160),
   fill: (x, y) => if y == 0 { luma(238) } else { white },
   table.header([*Dokument*], [*Odcinki i długości*], [*Łączna długość*], [*Położenie / rozbieżność*]),
@@ -94,7 +197,6 @@
 
 #let dane-uldk = json("assets/zal_2_geometria_uldk.json")
 #let geo = dane-uldk.dzialki
-#let aku = json("assets/zal_4_dane_akustyczne.json")
 
 // Zakres w układzie ULDK (EPSG:2180 przesunięty o 561000 / 400000)
 #let (x0, x1, y0, y1) = (-180, 410, 620, 1230)
@@ -222,7 +324,7 @@
   [*08 (Etap II)*], [*220/1* / 222/1], [*50,3–52,5* / 49,4–50,7 dB], [46,7–48,9 dB], [34,9–36,9 dB],
   [*09 (Etap II)*], [*220/2* / 222/2], [*51,4–53,0* / 50,3–51,2 dB], [47,8–49,4 dB], [35,6–37,3 dB],
   [*10 (Etap II)*], [*220/3* / 222/3], [*51,1–53,0* / 50,2–51,1 dB], [47,1–49,3 dB], [34,9–36,4 dB],
-  [11 (Etap III)], [220/4 (cz. płn.)], [43,3–51,5 dB (9/48 pkt > 50)], [39,7–47,5 dB], [30,4–35,0 dB],
+  [11 (Etap III)], [220/4], [43,3–51,5 dB (9/48 pkt > 50, cz. płn.)], [39,7–47,5 dB], [30,4–35,0 dB],
 )
 ]
 
