@@ -55,7 +55,7 @@
 )
 
 #set text(font: "Libertinus Serif", size: 10.6pt, lang: "pl", fill: black)
-#set par(justify: true, leading: 0.68em, spacing: 0.9em)
+#set par(justify: true, leading: 0.73em, spacing: 0.92em)
 #set list(indent: 4pt, body-indent: 7pt, spacing: 0.55em, marker: [–])
 #set enum(indent: 4pt, body-indent: 7pt, spacing: 0.7em)
 
@@ -197,9 +197,12 @@ Bez uprzedniego sprostowania omyłki w pkt III.1 i wyjaśnienia rozbieżności c
 Wiarygodność obliczeń rozprzestrzeniania zanieczyszczeń w powietrzu zależy wprost od przyjętego współczynnika szorstkości terenu (#z0), który określa tempo rozpraszania gazów przy ziemi – im wyższe #z0, tym niższe stężenia wylicza model. Zgodnie z #prawo[pkt 2.3 (wzór 2.20) załącznika nr 3 do rozporządzenia MŚ z dnia 26 stycznia 2010 r. (Dz.U. nr 16 poz. 87)] wartość #z0 wyznacza się jako średnią ważoną powierzchnią poszczególnych rodzajów pokrycia terenu w obszarze o promieniu równym pięćdziesięciokrotności wysokości najwyższego emitora (`50 hmax`). Zestawienie aktualnego raportu kurników z własnym raportem chlewni inwestora dla sąsiedniej dz. nr 214 (zał. 15) pokazuje tu zasadniczą niespójność:
 
 #v(2pt)
+#block(breakable: false)[
+#set text(size: 9.5pt)
+#set par(justify: false, leading: 0.52em)
 #table(
-  columns: (28%, 36%, 36%),
-  inset: (x: 6.5pt, y: 5pt),
+  columns: (25%, 38.5%, 36.5%),
+  inset: (x: 6pt, y: 4.5pt),
   stroke: 0.4pt + luma(165),
   fill: (x, y) => if y == 0 { luma(242) } else { white },
   [*Parametr*], [*Raport kurników / zał. 19h*], [*Raport chlewni 2017 (zał. 15)*],
@@ -213,11 +216,12 @@ Wiarygodność obliczeń rozprzestrzeniania zanieczyszczeń w powietrzu zależy 
   [32,465 µg/m³ (72,1% #Da~–~R) poza zakładem; 37,658 µg/m³ (83,7% #Da~–~R) na granicy (zał. 19h, s. 2)],
   [brak kumulacji z kurnikami (dla samej chlewni przed korektą: S#sub[a]~+~R~=~18,05 µg/m³ – plik „zał. 14 – wyliczenia…”, s. 17)],
   [Benzo(a)piren (kocioł E173)],
-  [max 1h: 0,01 µg/m³ (83,3% #D1~=~0,012 µg/m³; w tab. klasyfikacji zał. 19h: S#sub[mm]~=~0,01604 µg/m³ > #D1); śr. roczne: 0,0001 / 0,0002 µg/m³ wobec #Da~–~R~=~0,0009 µg/m³ (umowne tło 10% wg s. 188, bez pozycji B(a)P w tab. 41)],
-  [max 1h: 0,01179 µg/m³ (98,3% #D1~=~0,012 µg/m³) dla samego kotła przy #z0~=~0,102 m (plik „zał. 14 – wyliczenia…”, s. 17)],
+  [godzinowe: 0,01 µg/m³ (83,3% normy #D1~=~0,012 µg/m³), lecz w tab. klasyfikacji zał. 19h widnieje wartość maksymalna S#sub[mm]~=~0,01604 µg/m³ (> #D1); \ średnioroczne: 0,0001–0,0002 µg/m³ wobec dopuszczalnego #Da~–~R~=~0,0009 µg/m³ (przyjęto umowne tło 10% wg s. 188, bez pozycji B(a)P w tab. 41)],
+  [godzinowe: 0,01179 µg/m³ (98,3% normy #D1) dla samego kotła przy #z0~=~0,102 m (plik „zał. 14 – wyliczenia…”, s. 17)],
 )
+]
 #v(1pt)
-#text(size: 8.6pt, fill: luma(60))[#super[1] W uzupełnieniu do raportu chlewni (zał. 15, plik „załącznik 14 uzup.pdf”, Ad. 9c) inwestor skorygował błąd zaniżenia emisji z emitora nr 27, podwyższając emisję maksymalną latem z 2,996 do 4,174 mg/s (+39%) oraz średnią z 0,473 do 2,126 mg/s (4,5×); przeliczonych wyników (zał. X1–X2) w udostępnionych aktach brak.]
+#text(size: 8.6pt, fill: luma(60))[#super[1] W znajdującym się w aktach uzupełnieniu do raportu chlewni (zał. 15, plik „załącznik 14 uzup.pdf”, Ad. 9c) sam inwestor przyznał, że zaniżył emisję z emitora nr 27, i skorygował ją w górę – latem z 2,996 do 4,174 mg/s (+39%), a średniorocznie z 0,473 do 2,126 mg/s (4,5×). Samych wydruków obliczeń po tej korekcie (powołanych tam jako zał. X1–X2) w udostępnionych aktach jednak brak, więc rzeczywiste maksimum z 2017 r. było jeszcze wyższe niż 527,7 µg/m³.]
 #v(2pt)
 
 // ─── Wykres 1: paradoks kumulacji – więcej źródeł, niższe stężenie NH3 ───
@@ -274,9 +278,9 @@ Niezależnie od tego w piśmie z dnia 25 września 2026 r. (wpływ 1 październi
 
 Na planie zagospodarowania opublikowanym przez pracownię AWWA (*załącznik nr 3*) jako objęte decyzją o warunkach zabudowy jednorodzinnej oznaczono 10 działek (Etap I: nr 01–07 oraz Etap II: nr 08–10, przy czym opis tekstowy na tej samej stronie wymienia 7 działek pod budownictwo jednorodzinne, a w drugiej części przewiduje agroturystykę i obiekty dla seniorów). Najbliżej fermy leżą działki ewid. nr 220/1 (104,3 m), 220/2 (99,9 m) i 220/3 (95,3 m) – dwie ostatnie sam raport wymienia w wykazie działek w zasięgu 100 m (s. 14; położenie i odległości wszystkich działek zawiera *załącznik nr 2*).
 
-Co istotne, na oryginalnej mapie akustycznej z zał. 18c (wys. 4 m, pora dnia) czerwona izofona 50 dB wchodzi wprost na widoczny już na podkładzie ewidencyjnym pas działek „Osady Modrzewek”. Z odczytu oryginalnej siatki obliczeniowej zał. 18c (*załącznik nr 4*, s. 2) wynika, że wartości powyżej 50,0 dB na wys. 4 m w dzień obejmują nie tylko działki Etapu II (`220/1`: do 52,5 dB; `220/2` i `220/3`: do 53,0 dB; `222/1–222/3`: 50,7–51,2 dB), lecz także działkę nr 07 z Etapu I (`219/8`: do 51,1 dB). Na wys. 1,5 m w dzień wartości na tych działkach nie przekraczają 49,4 dB, a w porze nocnej na wys. 4 m (zał. 18d) sięgają 37,3 dB. W braku MPZP klasyfikacja akustyczna opiera się wprawdzie na faktycznym zagospodarowaniu terenu (#prawo[art. 115 POŚ]), jednak wobec wydanych wcześniej decyzji o warunkach zabudowy (których zakres i daty Urząd może zweryfikować we własnych rejestrach) pozostawienie terenu osiedla bez punktów kontrolnych czyni ocenę akustyczną niepełną.
+Co istotne, na oryginalnej mapie akustycznej z zał. 18c (wys. 4 m, pora dnia) czerwona izofona 50 dB wchodzi wprost na widoczny już na podkładzie ewidencyjnym pas działek „Osady Modrzewek”. Z odczytu oryginalnej siatki obliczeniowej zał. 18c (*załącznik nr 4*, s. 2) wynika, że wartości powyżej 50,0 dB na wys. 4 m w dzień obejmują nie tylko działki Etapu II – dz. nr 220/1 (do 52,5 dB), dz. nr 220/2 i 220/3 (do 53,0 dB) oraz pas dz. nr 222/1–222/3 (50,7–51,2 dB) – lecz także działkę nr 07 z Etapu I, czyli dz. nr 219/8 (do 51,1 dB). Na wys. 1,5 m w dzień wartości na tych działkach nie przekraczają 49,4 dB, a w porze nocnej na wys. 4 m (zał. 18d) sięgają 37,3 dB. W braku MPZP klasyfikacja akustyczna opiera się wprawdzie na faktycznym zagospodarowaniu terenu (#prawo[art. 115 POŚ]), jednak wobec wydanych wcześniej decyzji o warunkach zabudowy (których zakres i daty Urząd może zweryfikować we własnych rejestrach) pozostawienie terenu osiedla bez punktów kontrolnych czyni ocenę akustyczną niepełną.
 
-Do czasu jednoznacznego wskazania położenia punktu Lp. 1, wyjaśnienia wyniku 50,1 dB na wys. 4 m oraz uzupełnienia analizy o punkty kontrolne na granicy „Osady Modrzewek” od strony fermy ocena oddziaływania akustycznego wymaga uzupełnienia.
+W mojej ocenie, do czasu jednoznacznego wskazania położenia punktu Lp. 1, wyjaśnienia wyniku 50,1 dB na wys. 4 m oraz rozważenia uzupełnienia analizy o punkty kontrolne na granicy „Osady Modrzewek” od strony fermy, materiał dowodowy w zakresie hałasu wymaga uzupełnienia.
 
 == Próg zakładu o zwiększonym ryzyku (50 Mg LPG) i woda przeciwpożarowa
 
@@ -321,7 +325,7 @@ Dla 19 zbiorników LPG po 6 700 l (łącznie 127 300 l) wykazano w raporcie mas�
   },
 )
 
-W kontekście ryzyka awarii wymaga też uwagi kwestia wody przeciwpożarowej (właściwość PSP / etapu projektu budowlanego): raport (s. 6) wskazuje projektowaną studnię (9 m³/h, tj. 2,5 dm³/s) także jako źródło wody do celów przeciwpożarowych oraz powołuje się na nieprzedłożony w udostępnionych aktach „operat przeciwpożarowy”. Tymczasem wymagana wydajność wynosi 10 dm³/s dla zbiorników z gazami palnymi (#prawo[§ 6 ust. 5 i tabela nr 3 rozporządzenia MSWiA z dnia 24 lipca 2009 r., Dz.U. 2009 nr 124 poz. 1030]) oraz 15 dm³/s dla budynków gospodarki rolnej o strefie pożarowej powyżej 2 000 m² (#prawo[§ 6 ust. 9 pkt 2]\; każdy kurnik ma 3 920 m²), a raport nie przewiduje zbiornika uzupełniającego z #prawo[§ 6 ust. 10 pkt 2].
+W kontekście ryzyka awarii wymaga też uwagi kwestia wody przeciwpożarowej (właściwość PSP / etapu projektu budowlanego): raport (s. 6) wskazuje projektowaną studnię (9 m³/h, tj. 2,5 dm³/s) także jako źródło wody do celów przeciwpożarowych oraz powołuje się na nieprzedłożony w udostępnionych aktach „operat przeciwpożarowy”. Tymczasem wymagana wydajność wynosi 10 dm³/s dla zbiorników z gazami palnymi (#prawo[§ 6 ust. 5 i tabela nr 3 rozporządzenia MSWiA z dnia 24 lipca 2009 r., Dz.U. 2009 nr 124 poz. 1030]) oraz 15 dm³/s dla budynków gospodarki rolnej o strefie pożarowej powyżej 2 000 m² (#prawo[§ 6 ust. 9 pkt 2]\; każdy kurnik ma 3 920 m²), a raport nie przewiduje zbiornika uzupełniającego (#prawo[§ 6 ust. 10 pkt 2]).
 
 // ─── Wykres 3: wydajność studni wobec wymogów ppoż. ───
 #ramka-wykresu(
@@ -370,7 +374,7 @@ Inaczej postąpił RDOŚ. Pismem z dnia 6 października 2026 r. również podtrz
 
 *Opinia Marszałka z 23 kwestiami do wyjaśnienia wpłynęła dopiero 26 listopada 2026 r., już po stanowiskach RZGW (17 lipca i 16 października), RDOŚ (29 października) i PPIS (6 listopada).* Żaden z tych organów nie mógł się do niej odnieść, co uzasadnia ponowne wystąpienie do RDOŚ i RZGW.
 
-W postanowieniu RZGW z dnia 17 lipca 2026 r. pozostały ponadto zapisy nieaktualne lub sprzeczne: 20 zbiorników LPG (s. 5) zamiast 19, sześć zbiorników na ścieki bytowe (pkt I.15 i s. 5) wobec dwóch w uzasadnieniu (s. 7) oraz agregat do 100 kW (s. 5) wobec 60 kVA / 48 kW w postanowieniu RDOŚ (pkt II.26).
+W postanowieniu RZGW z dnia 17 lipca 2026 r. pozostały ponadto zapisy nieaktualne lub sprzeczne: 20 zbiorników LPG (s. 5) zamiast 19 przyjętych w raporcie (s. 55 i 127) oraz w postanowieniu RDOŚ (pkt I.6 i III.3), sześć zbiorników na ścieki bytowe (pkt I.15 i s. 5) wobec dwóch w uzasadnieniu (s. 7) oraz agregat do 100 kW (s. 5) wobec 60 kVA / 48 kW w postanowieniu RDOŚ (pkt II.26).
 
 Ponownej weryfikacji organu wodnego wymagają ponadto dwie kwestie merytoryczne:
 - *Zdolność poboru studni:* projekt robót geologicznych (zał. 17a, s. 11–12 projektu / s. 15–16 pliku zbiorczego) wyznacza wydajność dopuszczalną studni na 24,0 m³/h przy deklarowanym poborze 9,0 m³/h (pkt I.12 RZGW), podczas gdy #prawo[§ 3 ust. 1 pkt 73 rozporządzenia RM z dnia 10 września 2019 r. (Dz.U. 2019 poz. 1839)] odnosi próg 10 m³/h do „zdolności poboru” urządzenia. Dodatkowo w kontekście rozważań RDOŚ co do #prawo[§ 3 ust. 1 pkt 73 i 74] (postanowienie z 29 października 2026 r., s. 5) przywołana z zał. 17a (s. 6 projektu / s. 10 pliku zbiorczego) odległość „ponad 1,1 km” odnosi się do archiwalnych otworów z bazy Państwowej Służby Hydrogeologicznej (CBDH) i nie przesądza o braku innych ujęć w promieniu 500 m.
