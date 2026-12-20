@@ -75,6 +75,23 @@ Zestawienie wartości przyjętych w `zał. 18` z wartościami katalogowymi (`za�
   - *„Triac zwolni wentylatory w nocy”:* brak danych `LwA` producenta dla niższych obrotów w `zał. 10`, w tropikalną noc (135–156 t biomasy/halę przy wyłączonych szczytowych) dachowe muszą pracować na 100%, a warunek RDOŚ `pkt III.1` nie ogranicza obrotów.
   - *„Zamontujemy tłumiki kanałowe w kominach”:* realne tłumiki `Ø 820 mm` dają zwykle `5–8 dB` (rzadko `10 dB`), zwiększają opory przepływu (spadek wydajności → częstsze załączanie szczytowych `89 dB`) i nie figurują dziś w `zał. 10`, raporcie ani w `pkt III.1` RDOŚ.
 
+### 3.5. Zweryfikowane źródła katalogowe producentów (dowody porównawcze pod Fazę 2)
+
+1. **Big Dutchman Polska — aktualny katalog *„Kominy wyciągowe”* (wyd. `pl 4/2026`, s. 6 i 8):**
+   - Źródło: `https://cdn.bigdutchman.com/fileadmin/content/egg-poultry-pig/products/pl/Chow-drobiu-Hodowla-trzody-Systemy-sterowania-mikroklimatem-Exhaust-air-chimneys-Big-Dutchman-pl.pdf`
+   - Dla kominów `Ø 820 mm` (`CL 820`, nowszy odpowiednik `BD 820` ze śmigłami sierpowymi `FF080`): `FF080-6ET` (`19 600 m³/h @ 20 Pa`) = **`80 dB(A)`**, `FF080-6DT` (`20 100 m³/h`) = **`80 dB(A)`**, a jedyny model o wydajności odpowiadającej raportowi (`23 600 m³/h @ 20 Pa` vs `23 900 m³/h`) — **`FF080-ZIT` (ECblue)** — ma **`84 dB(A)`**! Poziom `71–75 dB(A)` występuje w katalogu **wyłącznie** dla mniejszych kominów `CL 600` (`FF063`, `12 200–15 000 m³/h`).
+   - Katalog potwierdza też (s. 6), że rura kominowa `BD-VC` (30 mm) sama w sobie jest elementem standardowego komina objętego pomiarem fabrycznym `84 dB(A)` w `zał. 10` — bez dodatkowego tłumienia `30 dB` od dachu.
+2. **Ziehl-Abegg AG — katalog *„Axialventilatoren für die Stall-Lüftung”* (s. 8, `DL 2.5`):**
+   - Źródło: `https://catalog.vseventilatory.ru/catalogue/ziehl-abegg/2-catalogue-ziehl-abegg-axial-fans-fc-agro.pdf`
+   - `FC080-6E_.6N.A7` (`1~230 V, 1,35 kW, 830 rpm, 23 000 m³/h @ 0 Pa / 21 200 m³/h @ 30 Pa`) i trójfazowy bliźniak `FC080-6D_.6K.A7` (`21 400 m³/h @ 30 Pa`): **`LpA = 55 dB(A)` w odl. `7 m`** (45° od osi wylotu, przypis 4) → odpowiada `LwA ≈ 80–84 dB(A)`. *(Dokładne widmo oktawowe `63–8000 Hz` Ziehl-Abegg udostępnia w kalkulatorze **FANselect** — wymaga rejestracji konta; w Fazie 2 należy żądać pełnego widma oktawowego od inwestora.)*
+3. **Odpowiedniki wentylatorów szczytowych `Ø 1300 mm` (porównanie z `BD-VC130` `LwA = 89 dB` / `LpA = 64 dB @ 7 m`):**
+   - **Vostermans `Multifan 130`:** `LpA = 65–67 dB(A)` @ 7 m → **`LwA ≈ 90–92 dB(A)`**.
+   - **Munters `EM50` (BESS Lab / ISO 3744):** `LpA = 67,6–70,4 dB(A)` @ 7 m → **`LwA ≈ 92,5–95,3 dB(A)`**.
+   - Katalogi Big Dutchman podają ponadto dla akcesoriów na `VC130`: osłona przeciwświetlna (*light trap*) obniża wydajność o **`10–12%`**, a sam dyfuzor stożkowy (cone) odpowiada za `10–15 Pa` zysku ciśnieniowego.
+4. **Gardner Denver — oficjalna instrukcja sprężarki śrubowej na pojazdy silosowe `XK18` (`XK18-4990147011.pdf`, s. 3):**
+   - Źródło: `https://cdn2.gung.io/otto-olsen/pim-item-concept/841-1005/XK18-4990147011.pdf`
+   - Cytat dosłowny: *„Gardner Denver Drum Ltd's own tests show maximum noise levels for the XK18 should typically not exceed **94 dB(A)** in the worst case (1800 rpm, 2.2 bar g)”* — co dla poziomu mocy akustycznej całego zestawu rozładunkowego (dmuchawa + silnik ciężarówki na PTO) daje **`LwA ≈ 102–105 dB(A)`** (wobec `85 dB` w raporcie).
+
 ---
 
 ## 4. Gotowe tezy zarzutów do pisma (art. 33 OOŚ / SKO)
