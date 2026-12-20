@@ -180,12 +180,14 @@ Pismo ma charakter wyłącznie dowodowy i nie wymaga odrębnej odpowiedzi; forma
   #outline(title: none, depth: 2)
 ]
 
+#pagebreak()
+
 = Kwestie z zakresu właściwości RDOŚ w Łodzi
 
 == Rozbieżności w postanowieniu RDOŚ z dnia 29 października 2026 r.
 
 Postanowienie uzgadniające RDOŚ (znak: WOOŚ.4221.146.2025.MŁo.10) zawiera wewnętrzne niespójności, które uniemożliwiają jego bezpośrednie przeniesienie do sentencji decyzji środowiskowej:
-- w pkt I.1 (s. 1) uzgodniono realizację sześciu budynków inwentarskich, natomiast w pkt III.1 (s. 4) nałożono warunek zaprojektowania i wykonania „cztery budynki inwentarskie”,
+- w pkt I.1 (s. 1) uzgodniono realizację sześciu budynków inwentarskich, natomiast w pkt III.1 (s. 4) nałożono warunek zaprojektowania i wykonania _„cztery budynki inwentarskie”_,
 - w pkt II.28 (s. 4) dopuszczono pracę wentylatorów szczytowych wyłącznie w porze dziennej (zgodnie z raportem, s. 208, i opinią PPIS, s. 7), podczas gdy uzasadnienie na s. 9 zakłada ich działanie ciągłe w porze dnia i nocy,
 - w pkt III.7 (s. 5) określono dwa odcinki betonowego płotu o wysokości min. 5 m przy dz. nr 216/3 (min. 95 m na granicy południowej i min. 30 m na południowo-wschodniej, łącznie min. 125 m), podczas gdy model obliczeniowy (zał. 18a i 18c) zawiera trzy odcinki o łącznej długości ok. 152 m: ekran nr 1 (ok. 98,2 m wzdłuż północnej granicy dz. nr 216/3), ekran nr 2 (ok. 11,0 m) oraz ekran nr 6 (ok. 42,6 m wzdłuż zachodniej granicy dz. nr 216/3, na styku z dz. nr 216/2); raport (s. 210) wymienia wprawdzie ekrany nr 1, 2 i 6, ale w wyliczeniu dwukrotnie powtarza 15 m na granicy południowo-wschodniej obok 95–100 m na południowej – nie da się więc jednoznacznie ustalić, który odcinek warunku odpowiada któremu odcinkowi modelu (zestawienie w *załączniku nr 4*),
 - w pkt III.8 (s. 5) ustalono zasoby eksploatacyjne studni na Q#sub[e]~=~Q#sub[max]~=~9,0 m³/h (wobec wydajności dopuszczalnej 24,0 m³/h wyznaczonej w projekcie robót geologicznych – zał. 17a), a uzasadnienie na s. 9 zakłada wykonanie zachodniego pasa zieleni izolacyjnej dopiero w razie rezygnacji z budowy sąsiedniej chlewni, bez zapisania tego zastrzeżenia w sentencji (pkt II.30).
@@ -368,7 +370,7 @@ RZGW wydało postanowienie uzgadniające 17 lipca 2026 r. (W.RZŚ.4900.213.2025.
 - pismo z dnia 29 lipca 2026 r. z tekstem jednolitym (wpływ 11 sierpnia 2026 r., RPW/9696/2026-1P),
 - pismo z dnia 25 września 2026 r. (wpływ 1 października 2026 r., RPW/12452/2026-1P).
 
-Burmistrz przekazał te materiały RZGW 21 września (ZOS.6220.10.46.2025.MJ) i 5 października 2026 r. (ZOS.6220.10.52.2025.MJ). RZGW odpowiedziało jednozdaniowym pismem z dnia 16 października 2026 r. (W.RZŚ.4900.213.2025.KZ.6), że uzupełnienia „były i są znane”, a zawarte w nich informacje „nie wymagają zmiany stanowiska”. Nie uzasadniło tego ani nie wydało nowego postanowienia (#prawo[art. 77 ust. 3 ustawy OOŚ]).
+Burmistrz przekazał te materiały RZGW 21 września (ZOS.6220.10.46.2025.MJ) i 5 października 2026 r. (ZOS.6220.10.52.2025.MJ). RZGW odpowiedziało jednozdaniowym pismem z dnia 16 października 2026 r. (W.RZŚ.4900.213.2025.KZ.6), że uzupełnienia _„były i są znane”_, a zawarte w nich informacje _„nie wymagają zmiany stanowiska”_. Nie uzasadniło tego ani nie wydało nowego postanowienia (#prawo[art. 77 ust. 3 ustawy OOŚ]).
 
 Inaczej postąpił RDOŚ. Pismem z dnia 6 października 2026 r. również podtrzymał wcześniejsze postanowienie (z 17 września), ale po kolejnym wystąpieniu Burmistrza wydał 29 października 2026 r. nowe (s. 6).
 
@@ -384,8 +386,8 @@ Ponownej weryfikacji organu wodnego wymagają ponadto dwie kwestie merytoryczne:
 
 Według raportu (s. 141–142) ferma wytworzy od 6 594 do 8 007 Mg obornika rocznie, zależnie od przyjętego wskaźnika. Cały ma trafiać do biogazowni, a akta nie wskazują żadnej pewnej drogi zastępczej:
 - *Pola:* RZGW zakazało nawożenia obornikiem (pkt I.22).
-- *Inni odbiorcy:* mimo wezwań RZGW inwestor nie przedstawił zapewnień innych rolników, tłumacząc, że „obecnie nie ma chętnych na odbiór tego nawozu” (postanowienie RZGW, s. 8).
-- *Przechowanie w kurnikach:* RDOŚ dopuścił je awaryjnie (pkt II.17), a RZGW zakazało magazynowania tylko poza budynkami (pkt I.23). Inwestor bronił tego rozwiązania 25 września (Ad. 1, s. 1–2), lecz 6 listopada 2026 r. PPIS uznał je za „niedopuszczalne” (uzasadnienie opinii ON-ZNS.90281.23.2026, s. 7).
+- *Inni odbiorcy:* mimo wezwań RZGW inwestor nie przedstawił zapewnień innych rolników, tłumacząc, że _„obecnie nie ma chętnych na odbiór tego nawozu”_ (postanowienie RZGW, s. 8).
+- *Przechowanie w kurnikach:* RDOŚ dopuścił je awaryjnie (pkt II.17), a RZGW zakazało magazynowania tylko poza budynkami (pkt I.23). Inwestor bronił tego rozwiązania 25 września (Ad. 1, s. 1–2), lecz 6 listopada 2026 r. PPIS uznał je za _„niedopuszczalne”_ (uzasadnienie opinii ON-ZNS.90281.23.2026, s. 7).
 
 Wszystko zależy więc od jednego dokumentu: „Umowy zbycia nawozu naturalnego” z dnia 25 listopada 2025 r. (zał. 13). Wpisano w niej 9 000 Mg/rok, ale puste pozostały okres obowiązywania, rodzaj nawozu i forma rozliczenia (pkt 4), a w miejscu zawartości azotu jest kreska. Sam inwestor nazywa ją umową „przedwstępną” (uzupełnienie z dnia 29 lipca 2026 r., Ad. 7).
 
@@ -393,7 +395,7 @@ Umowa nie potwierdza więc wiążąco odbioru obornika. Razem ze zmianami akt po
 
 = Status chlewni na dz. nr 214 i obiektów na dz. nr 130
 
-Analiza skumulowana w raporcie opiera się na założeniu, że sąsiednia chlewnia inwestora na dz. nr 214 (decyzja środowiskowa z dnia 17 maja 2018 r., znak: RB.6220.6.19.2017.MJ) jest „w trakcie realizacji” (raport, s. 198). Tymczasem w uzupełnieniu z dnia 29 lipca 2026 r. (wpływ 11 sierpnia 2026 r., Ad. 8, s. 4) sam inwestor oświadczył, że „w najbliższym czasie […] nie widzi perspektyw do postawienia budynków” chlewni i dopiero wystąpił o warunki zabudowy. Potwierdzają to dane z publicznego rejestru RWDZ GUNB (*załącznik nr 1*): wniosek o pozwolenie na budowę (GBR.6740.810.2019.JA z dnia 30 sierpnia 2019 r.) pozostawiono bez rozpatrzenia, a pozwolenie na budowę dla tej działki w rejestrze nie figuruje.
+Analiza skumulowana w raporcie opiera się na założeniu, że sąsiednia chlewnia inwestora na dz. nr 214 (decyzja środowiskowa z dnia 17 maja 2018 r., znak: RB.6220.6.19.2017.MJ) jest „w trakcie realizacji” (raport, s. 198). Tymczasem w uzupełnieniu z dnia 29 lipca 2026 r. (wpływ 11 sierpnia 2026 r., Ad. 8, s. 4) sam inwestor oświadczył, że _„w najbliższym czasie […] nie widzi perspektyw do postawienia budynków”_ chlewni i dopiero wystąpił o warunki zabudowy. Potwierdzają to dane z publicznego rejestru RWDZ GUNB (*załącznik nr 1*): wniosek o pozwolenie na budowę (GBR.6740.810.2019.JA z dnia 30 sierpnia 2019 r.) pozostawiono bez rozpatrzenia, a pozwolenie na budowę dla tej działki w rejestrze nie figuruje.
 
 Kwestia aktualności decyzji środowiskowej z 2018 r. (upływ 6-letniego terminu z #prawo[art. 72 ust. 3 ustawy OOŚ], liczonego od daty jej ostateczności – której na skanie w aktach brak – wobec braku informacji o postanowieniu z #prawo[art. 72 ust. 4–4a]) oraz dat wydania decyzji WZ dla „Osady Modrzewek” wymaga weryfikacji w rejestrach własnych Urzędu i wiążącego ujednolicenia założeń: w razie odstąpienia od realizacji chlewni zachodni pas zieleni wymaga wpisania wprost do sentencji decyzji (zamiast uzasadnienia RDOŚ, s. 9), natomiast przy pozostawieniu chlewni w kumulacji niezbędne jest rzetelne przeliczenie emisji (#z0 dla promienia 485 m) oraz wyjaśnienie pominiętego chowu na dz. nr 130 (opinia Marszałka, pkt 11 i 18).
 
@@ -418,15 +420,16 @@ Kwestia aktualności decyzji środowiskowej z 2018 r. (upływ 6-letniego terminu
 )
 ]
 
+#pagebreak()
+
 #heading(numbering: none)[Podsumowanie]
 
 Wnoszę o włączenie niniejszego pisma wraz z załącznikami do akt sprawy ZOS.6220.10.2025.MJ (#prawo[art. 75 § 1 i art. 77 § 1 KPA]) oraz o rozważenie – przed publikacją obwieszczenia z #prawo[art. 33 ust. 1 ustawy OOŚ] – wyjaśnienia wskazanych wyżej rozbieżności z udziałem inwestora, sprostowania omyłki w postanowieniu RDOŚ z dnia 29 października 2026 r. oraz ponownego wystąpienia o uzgodnienie do RDOŚ w Łodzi i RZGW w Warszawie (w tym z uwzględnieniem opinii Marszałka z dnia 25 listopada 2026 r.).
 
 Ponieważ moja nieruchomość leży poza wyznaczonym w sprawie buforem 100 m, formalne uwagi merytoryczne (wymagające odniesienia w uzasadnieniu decyzji zgodnie z #prawo[art. 37 ustawy OOŚ]) oraz wniosek o przeprowadzenie rozprawy administracyjnej otwartej dla społeczeństwa (#prawo[art. 36 ustawy OOŚ]) złożę w ustawowym 30-dniowym terminie po publikacji obwieszczenia z #prawo[art. 33 ust. 1 ustawy OOŚ].
 
-#v(8pt)
+#heading(numbering: none)[Załączniki]
 #block(breakable: false)[
-  *Załączniki:* \
   1. Wyciąg z publicznego Rejestru Wniosków, Decyzji i Zgłoszeń GUNB dla wniosku GBR.6740.810.2019.JA (dz. nr 214, obręb 0023 Modrzewek).
   2. Mapa sytuacyjna terenu przedsięwzięcia i działek osiedla „Osada Modrzewek” z tabelą odległości.
   3. Plan osiedla „Osada Modrzewek” – wydruk ze strony studioawwa.com (całość i powiększenie).
