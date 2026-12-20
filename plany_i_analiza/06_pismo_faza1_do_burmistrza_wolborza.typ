@@ -220,58 +220,49 @@ Wiarygodność obliczeń rozprzestrzeniania zanieczyszczeń w powietrzu zależy 
 #text(size: 8.6pt, fill: luma(60))[#super[1] W uzupełnieniu do raportu chlewni (zał. 15, plik „załącznik 14 uzup.pdf”, Ad. 9c) inwestor skorygował błąd zaniżenia emisji z emitora nr 27, podwyższając emisję maksymalną latem z 2,996 do 4,174 mg/s (+39%) oraz średnią z 0,473 do 2,126 mg/s (4,5×); przeliczonych wyników (zał. X1–X2) w udostępnionych aktach brak.]
 #v(2pt)
 
-// ─── Wykres 1: NH3 max 1h oraz porównanie promieni 345 m vs 485 m ───
+// ─── Wykres 1: paradoks kumulacji – więcej źródeł, niższe stężenie NH3 ───
 #ramka-wykresu(
-  [Rys. 1. Maksimum godzinowe amoniaku (NH#sub[3]) oraz obszar wyznaczania szorstkości #z0],
-  grid(
-    columns: (58%, 1fr),
-    column-gutter: 12pt,
-    align: horizon,
-    // Lewy panel: poziomy wykres słupkowy NH3 max 1h (skala 0..560 µg/m³)
-    {
-      set text(size: 8.2pt)
-      let skala = 100% / 560
-      let wiersz(etykieta, val, txt, kol) = grid(
-        columns: (100%,),
-        row-gutter: 2pt,
-        text(size: 8pt)[#etykieta],
-        box(width: 100%, height: 11pt, {
-          place(left + horizon, rect(width: 100%, height: 9pt, fill: luma(236), stroke: none))
-          place(left + horizon, rect(width: val * skala, height: 9pt, fill: kol, stroke: none))
-          place(left + top, dx: 400 * skala, line(length: 11pt, angle: 90deg, stroke: (paint: black, thickness: 0.7pt, dash: (2pt, 1.5pt))))
-          place(left + horizon, dx: val * skala + 3pt, text(size: 7.8pt, weight: "bold", fill: kol)[#txt])
-        }),
-      )
-      stack(
-        spacing: 5.5pt,
-        wiersz([Kumulacja poza zakładem (zał. 19h, #z0~=~0,50 m)], 434.7, [434,7], granat),
-        wiersz([Kumulacja na granicy (zał. 19h, #z0~=~0,50 m)], 455.4, [455,4], granat),
-        wiersz([Sama chlewnia 2017 przed korektą (zał. 15, #z0~=~0,102 m)], 527.7, [527,7], akcent),
-        align(right, text(size: 7.4pt, fill: szary)[linia przerywana: wartość odniesienia #D1~=~400 µg/m³]),
-      )
-    },
-    // Prawy panel: schemat dwóch okręgów 345 m vs 485 m
-    align(center, {
-      let r-duzy = 16.5mm
-      let r-maly = r-duzy * (345 / 485)
-      stack(
-        spacing: 3pt,
-        text(size: 7.5pt, weight: "bold", fill: akcent)[r = 485 m (0,739 km²)],
-        box(width: 44mm, height: 35mm, {
-          place(center + horizon, circle(radius: r-duzy, fill: rgb(139, 30, 30, 18), stroke: 1pt + akcent))
-          place(center + horizon, circle(radius: r-maly, fill: rgb(30, 58, 95, 25), stroke: (paint: granat, thickness: 0.9pt, dash: (3pt, 2pt))))
-          place(center + horizon, circle(radius: 1.2pt, fill: black))
-          place(center + horizon, dy: -2.8mm, text(size: 7.4pt, weight: "bold", fill: granat)[r = 345 m])
-          place(center + horizon, dy: 2.8mm, text(size: 6.7pt, fill: granat)[0,374 km²])
-        }),
-        text(size: 7pt, fill: akcent)[50 × 9,7 m = 2× większa powierzchnia],
-      )
-    }),
-  ),
-  podpis: [Źródła: zał. 19h (s. 2), zał. 15 (plik „zał. 14 – wyliczenia…”, s. 14 i 17), raport główny (s. 146). Dla wariantu skumulowanego krąg o promieniu 485 m wymaga przeliczenia wokół środka emisji kumulacji (krąg z 2017 r. wyznaczono dla dz. nr 214).],
+  [Rys. 1. Więcej źródeł emisji, a niższe wyliczone stężenie amoniaku],
+  {
+    set par(justify: false, leading: 0.5em)
+    let maks = 600
+    let slupek(val, txt, kol) = box(width: 100%, height: 15pt, {
+      place(left + horizon, rect(width: 100%, height: 12pt, fill: luma(236), stroke: none))
+      place(left + horizon, rect(width: val / maks * 100%, height: 12pt, fill: kol, stroke: none))
+      place(left + top, dx: 400 / maks * 100%, line(length: 15pt, angle: 90deg, stroke: (paint: black, thickness: 0.7pt, dash: (2pt, 1.5pt))))
+      place(left + horizon, dx: val / maks * 100% + 4pt, text(size: 9pt, weight: "bold", fill: kol)[#txt])
+    })
+    let glowa(t) = text(size: 7.4pt, fill: szary)[#t]
+    let opis(tytul, pod) = [#text(size: 8.8pt, weight: "bold")[#tytul] \ #text(size: 7.6pt, fill: szary)[#pod]]
+    grid(
+      columns: (25%, 27%, 1fr),
+      column-gutter: 10pt,
+      row-gutter: 2pt,
+      inset: (y: 4pt),
+      align: (left + horizon, left + horizon, left + horizon),
+      glowa[Co obliczano], glowa[Przyjęta szorstkość terenu #z0], glowa[Najwyższe stężenie amoniaku w ciągu godziny (µg/m³)],
+      grid.hline(stroke: 0.4pt + luma(170)),
+      opis[Sama chlewnia][raport z 2017 r. (zał. 15)],
+      opis[0,102 m][teren w promieniu 485 m],
+      slupek(527.7, [527,7], akcent),
+      opis[Chlewnia + 6 kurników][raport z 2026 r. (zał. 19h)],
+      opis[0,50 m – prawie 5× większa][teren w promieniu 345 m],
+      slupek(434.7, [434,7], granat),
+      [], [],
+      box(width: 100%, height: 8pt, place(left + top, dx: 400 / maks * 100% - 60pt,
+        box(width: 120pt, align(center, text(size: 7.2pt, fill: szary)[400 = wartość odniesienia])))),
+    )
+    v(3pt)
+    text(size: 8.4pt)[*Źródeł emisji przybyło, a wyliczone stężenie spadło o 18%.* Różnicę tłumaczy przyjęta szorstkość: im wyższe #z0, tym niższe stężenia wylicza model.]
+  },
+  podpis: [Źródła: zał. 15 (plik „zał. 14 – wyliczenia…”, s. 14 i 17; wartość sprzed korekty z 2017 r.), zał. 19h (s. 2; stężenie poza zakładem), raport główny (s. 146). Linia przerywana: wartość odniesienia #D1~=~400 µg/m³.],
 )
 
-Dodatkowo w wariancie skumulowanym najwyższy emitor ma wysokość 9,7 m (emitor E169, zał. 19h), co wymaga wyznaczenia #z0 w promieniu 485 m zamiast 345 m przyjętych na s. 146 raportu, a w rozdz. 11.9 raportu głównego (s. 232) brak jest tabeli wyników kumulacji. Granica Obszaru Chronionego Krajobrazu Doliny Wolbórki przebiega w odległości ok. 20 m od terenu inwestycji (postanowienie RDOŚ, s. 10). Część wartości w tab. 43–44 raportu głównego (s. 190–192) różni się ponadto o 8–17% od wydruków zał. 19a (s. 2 i 4; m.in. amoniak średnioroczny 18,28 wobec 20,487 µg/m³, PM2,5 odpowiednio 2,913 wobec 3,271 µg/m³), a siarkowodór w zał. 19h (s. 3) osiąga na granicy 18,76 µg/m³ (93,8% #D1~=~20 µg/m³, częstość 0,00%). Dla wariantu skumulowanego bez nieudokumentowanej 65% redukcji preparatami biologicznymi (por. opinia Marszałka, pkt 11, s. 5) strefa przekroczenia 3% częstości dla stężenia zapachowego 1 ou/m³ sięga ok. 380 m na wschód (uzupełnienie z dnia 29 lipca 2026 r., wpływ 11 sierpnia 2026 r., drugie Ad. 4 lit. b, s. 12; przywołane też w postanowieniu RDOŚ, s. 8) – obejmując w całości teren „Osady Modrzewek” (95–212 m), nieujęty na liście zabudowy na s. 12 tego uzupełnienia.
+Poza samą wartością #z0 obliczenia dla powietrza budzą jeszcze cztery wątpliwości:
+- *Promień wyznaczania #z0:* zależy od wysokości najwyższego emitora (`50 hmax`). Dla samych kurników jest to 50 × 6,9 m = 345 m (raport, s. 146), ale w wariancie skumulowanym najwyższy jest emitor chlewni E169 o wysokości 9,7 m (zał. 19h), co daje 50 × 9,7 m = 485 m. Mimo to dla kumulacji przyjęto #z0 wyznaczone dla 345 m.
+- *Wyniki kumulacji i spójność tabel:* w rozdz. 11.9 raportu głównego (s. 232) brak jest tabeli wyników kumulacji, a część wartości w tab. 43–44 (s. 190–192) różni się o 8–17% od wydruków zał. 19a (s. 2 i 4; m.in. amoniak średnioroczny 18,28 wobec 20,487 µg/m³, PM2,5 odpowiednio 2,913 wobec 3,271 µg/m³).
+- *Niewielki zapas do wartości odniesienia:* siarkowodór w zał. 19h (s. 3) osiąga na granicy zakładu 18,76 µg/m³, czyli 93,8% wartości odniesienia (#D1~=~20 µg/m³). Wynik ten uzyskano przy #z0~=~0,50 m, więc już kilkuprocentowy wzrost stężeń po poprawnym wyznaczeniu szorstkości oznaczałby przekroczenie.
+- *Odory bez redukcji:* dla wariantu skumulowanego bez nieudokumentowanej 65% redukcji preparatami biologicznymi (por. opinia Marszałka, pkt 11, s. 5) strefa przekroczenia 3% częstości dla stężenia zapachowego 1 ou/m³ sięga ok. 380 m na wschód (uzupełnienie z dnia 29 lipca 2026 r., wpływ 11 sierpnia 2026 r., drugie Ad. 4 lit. b, s. 12; przywołane też w postanowieniu RDOŚ, s. 8) – obejmując w całości teren „Osady Modrzewek” (95–212 m), nieujęty na liście zabudowy na s. 12 tego uzupełnienia.
 
 Skoro sama chlewnia przy wyznaczonym powierzchniowo #z0~=~0,102 m generowała wyższe maksimum amoniaku (527,7 µg/m³) niż cała kumulacja przy #z0~=~0,50 m (434,7 µg/m³), obecny model nie pozwala na weryfikację dotrzymania wartości odniesienia. Kwestia wymaga przeliczenia przy ważonym powierzchniowo #z0 dla promienia 485 m, uzupełnienia rozdz. 11.9 oraz ponownej oceny RDOŚ – łącznie z uwagami Marszałka dotyczącymi warunku II.8 (65% redukcji emisji).
 
@@ -293,63 +284,74 @@ Zaliczenie instalacji do zakładu o zwiększonym ryzyku poważnej awarii przemys
 
 Dla 19 zbiorników LPG po 6 700 l (łącznie 127 300 l) wykazano w raporcie masę 48,654 Mg (s. 55 i 127) wyłącznie przy deklaratywnym założeniu napełniania do 70%. W uzupełnieniu (wpływ 27 lipca 2026 r., w nagłówku omyłkowo data 15 lipca 2025 r., Ad. 3, s. 2) wskazano wprost: _„Gaz będzie napełniany na podstawie wskazań przepływomierza zamontowanego na pojeździe dostawczym. Inwestor będzie tankował do 70% objętości lub mniej.”_ Brak więc jakiegokolwiek technicznego ogranicznika na zbiornikach. Próg 50 Mg zostaje przekroczony już przy 71,9% napełnienia, a prawnie dopuszczalne napełnienie wynosi 85% (#prawo[§ 44 rozporządzenia MRiT z dnia 17 grudnia 2021 r., Dz.U. 2022 poz. 68]), co daje 59,08 Mg dla przyjętej w raporcie gęstości (0,546 kg/dm³) i ok. 55 Mg nawet dla czystego propanu (ok. 0,508 kg/dm³). Dodatkowo w postanowieniu RZGW z dnia 17 lipca 2026 r. (s. 5) nadal figuruje 20 zbiorników, co daje 51,2 Mg (> 50 Mg) nawet przy 70% napełnienia.
 
-// ─── Wykres 2: LPG vs 50 Mg ZZR oraz woda ppoż. ───
+// ─── Wykres 2: masa LPG wobec progu ZZR (50 Mg) ───
 #ramka-wykresu(
-  [Rys. 2. Masa gazu płynnego względem progu ZZR (50 Mg) oraz wydajność studni wobec wymogów wody ppoż.],
-  grid(
-    columns: (57%, 1fr),
-    column-gutter: 16pt,
-    align: top,
-    // Lewy: LPG (skala 0..78 Mg)
-    {
-      let skala = 100% / 78
-      let wiersz(et, val, txt, kol, wewnatrz: false) = grid(
-        columns: (100%,), row-gutter: 1.5pt,
-        text(size: 7.7pt)[#et],
-        box(width: 100%, height: 10.5pt, {
-          place(left + horizon, rect(width: 100%, height: 8.5pt, fill: luma(236)))
-          place(left + horizon, rect(width: val * skala, height: 8.5pt, fill: kol))
-          place(left + top, dx: 50 * skala, line(length: 10.5pt, angle: 90deg, stroke: (paint: black, thickness: 0.75pt, dash: (2pt, 1.5pt))))
-          if wewnatrz {
-            place(left + horizon, dx: val * skala - 33pt, text(size: 7.2pt, weight: "bold", fill: white)[#txt])
-          } else {
-            place(left + horizon, dx: val * skala + 3.5pt, text(size: 7.4pt, weight: "bold", fill: kol)[#txt])
-          }
-        }),
-      )
-      stack(
-        spacing: 4.5pt,
-        wiersz([19 zb. × 70% – deklaracja w raporcie], 48.65, [48,65 Mg], luma(95), wewnatrz: true),
-        wiersz([20 zb. × 70% – zapis w post. RZGW (s. 5)], 51.2, [51,2 Mg], akcent),
-        wiersz([19 zb. × 85% – czysty propan (ok. 0,508 kg/dm³)], 55.0, [ok. 55 Mg], akcent),
-        wiersz([19 zb. × 85% – gęstość z raportu (0,546 kg/dm³)], 59.08, [59,08 Mg], akcent),
-        align(right, text(size: 7.2pt, fill: szary)[linia przerywana: próg ZZR = 50,0 Mg (71,9% dla 19 zb.)]),
-      )
-    },
-    // Prawy: Woda ppoż. (skala 0..21 dm³/s)
-    {
-      let skala = 100% / 21
-      let wiersz(et, val, txt, kol) = grid(
-        columns: (100%,), row-gutter: 1.5pt,
-        text(size: 7.7pt)[#et],
-        box(width: 100%, height: 10.5pt, {
-          place(left + horizon, rect(width: 100%, height: 8.5pt, fill: luma(236)))
-          place(left + horizon, rect(width: val * skala, height: 8.5pt, fill: kol))
-          place(left + horizon, dx: val * skala + 3.5pt, text(size: 7.4pt, weight: "bold", fill: kol)[#txt])
-        }),
-      )
-      stack(
-        spacing: 6.5pt,
-        wiersz([Studnia (9 m³/h)], 2.5, [2,5 dm³/s], akcent),
-        wiersz([Zbiorniki LPG (§ 6 ust. 5, tab. 3)], 10.0, [10 dm³/s], granat),
-        wiersz([Kurnik 3 920 m² (§ 6 ust. 9 pkt 2)], 15.0, [15 dm³/s], granat),
-        text(size: 7.2pt, fill: szary)[Wymogi wg Dz.U. 2009 nr 124 poz. 1030; w aktach brak zbiornika z § 6 ust. 10 pkt 2.],
-      )
-    },
-  ),
+  [Rys. 2. Masa gazu w zbiornikach a próg zakładu o zwiększonym ryzyku (50 Mg)],
+  {
+    set par(justify: false, leading: 0.5em)
+    let maks = 75
+    let slupek(val, txt, kol) = box(width: 100%, height: 13pt, {
+      place(left + horizon, rect(width: 100%, height: 10pt, fill: luma(236), stroke: none))
+      place(left + horizon, rect(width: val / maks * 100%, height: 10pt, fill: kol, stroke: none))
+      place(left + top, dx: 50 / maks * 100%, line(length: 13pt, angle: 90deg, stroke: (paint: black, thickness: 0.7pt, dash: (2pt, 1.5pt))))
+      place(left + horizon, dx: calc.max(val, 50) / maks * 100% + 4pt, text(size: 8.6pt, weight: "bold", fill: kol)[#txt])
+    })
+    let glowa(t) = text(size: 7.4pt, fill: szary)[#t]
+    let opis(tytul, pod) = [#text(size: 8.6pt, weight: "bold")[#tytul] \ #text(size: 7.6pt, fill: szary)[#pod]]
+    grid(
+      columns: (44%, 1fr),
+      column-gutter: 10pt, row-gutter: 1pt, inset: (y: 3pt),
+      align: left + horizon,
+      glowa[Liczba zbiorników i stopień napełnienia], glowa[Masa gazu płynnego (Mg)],
+      grid.hline(stroke: 0.4pt + luma(170)),
+      opis[19 zbiorników, 70%][deklaracja inwestora w raporcie],
+      slupek(48.65, [48,65], luma(95)),
+      opis[20 zbiorników, 70%][liczba zbiorników z postanowienia RZGW (s. 5)],
+      slupek(51.2, [51,2], akcent),
+      opis[19 zbiorników, 85%][dopuszczalne napełnienie, czysty propan (ok. 0,508 kg/dm³)],
+      slupek(55, [ok. 55], akcent),
+      opis[19 zbiorników, 85%][dopuszczalne napełnienie, gęstość z raportu (0,546 kg/dm³)],
+      slupek(59.08, [59,08], akcent),
+      [],
+      box(width: 100%, height: 8pt, place(left + top, dx: 50 / maks * 100% - 75pt,
+        box(width: 150pt, align(center, text(size: 7.2pt, fill: szary)[próg 50 Mg = 71,9% dla 19 zbiorników])))),
+    )
+    v(3pt)
+    text(size: 8.4pt)[*Z tych czterech wariantów poniżej progu mieści się tylko deklaracja inwestora.*]
+  },
 )
 
 W kontekście ryzyka awarii wymaga też uwagi kwestia wody przeciwpożarowej (właściwość PSP / etapu projektu budowlanego): raport (s. 6) wskazuje projektowaną studnię (9 m³/h, tj. 2,5 dm³/s) także jako źródło wody do celów przeciwpożarowych oraz powołuje się na nieprzedłożony w udostępnionych aktach „operat przeciwpożarowy”. Tymczasem wymagana wydajność wynosi 10 dm³/s dla zbiorników z gazami palnymi (#prawo[§ 6 ust. 5 i tabela nr 3 rozporządzenia MSWiA z dnia 24 lipca 2009 r., Dz.U. 2009 nr 124 poz. 1030]) oraz 15 dm³/s dla budynków gospodarki rolnej o strefie pożarowej powyżej 2 000 m² (#prawo[§ 6 ust. 9 pkt 2]\; każdy kurnik ma 3 920 m²), a raport nie przewiduje zbiornika uzupełniającego z #prawo[§ 6 ust. 10 pkt 2].
+
+// ─── Wykres 3: wydajność studni wobec wymogów ppoż. ───
+#ramka-wykresu(
+  [Rys. 3. Wydajność studni a wymagana ilość wody do gaszenia pożaru],
+  {
+    set par(justify: false, leading: 0.5em)
+    let maks = 18
+    let slupek(val, txt, kol) = box(width: 100%, height: 13pt, {
+      place(left + horizon, rect(width: 100%, height: 10pt, fill: luma(236), stroke: none))
+      place(left + horizon, rect(width: val / maks * 100%, height: 10pt, fill: kol, stroke: none))
+      place(left + horizon, dx: val / maks * 100% + 4pt, text(size: 8.6pt, weight: "bold", fill: kol)[#txt])
+    })
+    let glowa(t) = text(size: 7.4pt, fill: szary)[#t]
+    let opis(tytul, pod) = [#text(size: 8.6pt, weight: "bold")[#tytul] \ #text(size: 7.6pt, fill: szary)[#pod]]
+    grid(
+      columns: (44%, 1fr),
+      column-gutter: 10pt, row-gutter: 1pt, inset: (y: 3pt),
+      align: left + horizon,
+      glowa[Źródło wody i wymagania], glowa[Wydajność (dm³/s)],
+      grid.hline(stroke: 0.4pt + luma(170)),
+      opis[Jest: projektowana studnia][9 m³/h (raport, s. 6)],
+      slupek(2.5, [2,5], akcent),
+      opis[Potrzeba: zbiorniki z gazem][§ 6 ust. 5 i tabela nr 3],
+      slupek(10, [10], granat),
+      opis[Potrzeba: kurnik o powierzchni 3 920 m²][§ 6 ust. 9 pkt 2],
+      slupek(15, [15], granat),
+    )
+  },
+  podpis: [Wymagania: rozporządzenie MSWiA z dnia 24 lipca 2009 r., Dz.U. 2009 nr 124 poz. 1030.],
+)
 
 Brak technicznego ograniczenia napełnienia zbiorników poniżej 71,9% podważa przyjętą kwalifikację zakładu z punktu widzenia przepisów o poważnych awariach, a zaopatrzenie w wodę przeciwpożarową wymaga weryfikacji (z ewentualnym udziałem właściwego organu PSP).
 
@@ -357,63 +359,43 @@ Brak technicznego ograniczenia napełnienia zbiorników poniżej 71,9% podważa 
 
 == Forma stanowiska po uzupełnieniach, studnia i zły stan JCWP
 
-Po wydaniu przez RZGW postanowienia uzgadniającego z dnia 17 lipca 2026 r. (W.RZŚ.4900.213.2025.KZ.4) inwestor złożył trzy uzupełnienia raportu: pismo z omyłkową datą 15 lipca 2025 r. (wpływ 27 lipca 2026 r., RPW/9108/2026-1N), pismo z dnia 29 lipca 2026 r. wraz z tekstem jednolitym raportu (wpływ 11 sierpnia 2026 r., RPW/9696/2026-1P) oraz pismo z dnia 25 września 2026 r. (wpływ 1 października 2026 r., RPW/12452/2026-1P). Mimo przekazania materiałów przez Burmistrza w dniach 21 września (ZOS.6220.10.46.2025.MJ) i 5 października 2026 r. (ZOS.6220.10.52.2025.MJ), RZGW ograniczyło się do jednozdaniowego pisma z dnia 16 października 2026 r. (W.RZŚ.4900.213.2025.KZ.6) zamiast wydania nowego postanowienia (#prawo[art. 77 ust. 3 ustawy OOŚ]), choć w tym samym postępowaniu RDOŚ wydał drugie postanowienie (29 października 2026 r., s. 1 i 6). W postanowieniu RZGW z dnia 17 lipca 2026 r. pozostały tym samym nieaktualne lub wewnętrznie sprzeczne zapisy: 20 zbiorników LPG (s. 5), sześć zbiorników na ścieki bytowe w pkt I.15 i na s. 5 wobec dwóch zbiorników w uzasadnieniu na s. 7, a także agregat o mocy do 100 kW (s. 5) wobec 60 kVA / 48 kW w postanowieniu RDOŚ (pkt II.26).
+RZGW wydało postanowienie uzgadniające 17 lipca 2026 r. (W.RZŚ.4900.213.2025.KZ.4). Dopiero potem inwestor złożył trzy uzupełnienia raportu:
+- pismo z omyłkową datą 15 lipca 2025 r. (wpływ 27 lipca 2026 r., RPW/9108/2026-1N),
+- pismo z dnia 29 lipca 2026 r. z tekstem jednolitym (wpływ 11 sierpnia 2026 r., RPW/9696/2026-1P),
+- pismo z dnia 25 września 2026 r. (wpływ 1 października 2026 r., RPW/12452/2026-1P).
 
-// ─── Wykres 3: Oś czasu postępowania ───
-#ramka-wykresu(
-  [Rys. 3. Chronologia kluczowych stanowisk organów i uzupełnień raportu (lipiec–listopad 2026 r.)],
-  {
-    let etapy = (
-      ("17.07", [Postanowienie RZGW], [20 LPG, 6/2 zb. ścieków], granat),
-      ("27.07 / 11.08 / 01.10", [3 uzupełnienia raportu], [tekst jednolity, zał. 17a, 13], luma(75)),
-      ("16.10", [Pismo RZGW], [1 zdanie, brak post.], akcent),
-      ("29.10", [II post. RDOŚ], [„4 budynki”, ekrany], akcent),
-      ("06.11", [Opinia PPIS], [zakaz skł. w halach], granat),
-      ("26.11", [Opinia Marszałka], [23 kwestie (IPPC)], akcent),
-    )
-    set par(justify: false, leading: 0.42em)
-    grid(
-      columns: (1fr,) * 6,
-      column-gutter: 0pt,
-      ..etapy.enumerate().map(((i, (data, tyt, pod, kol))) => align(center, {
-        text(size: 7.3pt, weight: "bold", fill: kol)[#data]
-        v(3pt)
-        box(width: 100%, height: 7pt, {
-          if i > 0 { place(left + horizon, line(length: 50%, stroke: 0.7pt + luma(160))) }
-          if i < 5 { place(right + horizon, line(length: 50%, stroke: 0.7pt + luma(160))) }
-          place(center + horizon, circle(radius: 2.7pt, fill: kol, stroke: 0.6pt + white))
-        })
-        v(3pt)
-        pad(x: 2pt, {
-          text(size: 7.5pt, weight: "bold")[#tyt]
-          v(1.5pt)
-          text(size: 6.9pt, fill: szary)[#pod]
-        })
-      }))
-    )
-  },
-  podpis: [Daty wpływu do Urzędu (opinia Marszałka z 25.11.2026 r. wpłynęła 26.11.2026 r. – już po wszystkich stanowiskach RDOŚ, RZGW i PPIS).],
-)
+Burmistrz przekazał te materiały RZGW 21 września (ZOS.6220.10.46.2025.MJ) i 5 października 2026 r. (ZOS.6220.10.52.2025.MJ). RZGW odpowiedziało jednozdaniowym pismem z dnia 16 października 2026 r. (W.RZŚ.4900.213.2025.KZ.6), że uzupełnienia „były i są znane”, a zawarte w nich informacje „nie wymagają zmiany stanowiska”. Nie uzasadniło tego ani nie wydało nowego postanowienia (#prawo[art. 77 ust. 3 ustawy OOŚ]).
+
+Inaczej postąpił RDOŚ. Pismem z dnia 6 października 2026 r. również podtrzymał wcześniejsze postanowienie (z 17 września), ale po kolejnym wystąpieniu Burmistrza wydał 29 października 2026 r. nowe (s. 6).
+
+*Opinia Marszałka z 23 kwestiami do wyjaśnienia wpłynęła dopiero 26 listopada 2026 r., już po stanowiskach RZGW (17 lipca i 16 października), RDOŚ (29 października) i PPIS (6 listopada).* Żaden z tych organów nie mógł się do niej odnieść, co uzasadnia ponowne wystąpienie do RDOŚ i RZGW.
+
+W postanowieniu RZGW z dnia 17 lipca 2026 r. pozostały ponadto zapisy nieaktualne lub sprzeczne: 20 zbiorników LPG (s. 5) zamiast 19, sześć zbiorników na ścieki bytowe (pkt I.15 i s. 5) wobec dwóch w uzasadnieniu (s. 7) oraz agregat do 100 kW (s. 5) wobec 60 kVA / 48 kW w postanowieniu RDOŚ (pkt II.26).
 
 Ponownej weryfikacji organu wodnego wymagają ponadto dwie kwestie merytoryczne:
 - *Zdolność poboru studni:* projekt robót geologicznych (zał. 17a, s. 11–12 projektu / s. 15–16 pliku zbiorczego) wyznacza wydajność dopuszczalną studni na 24,0 m³/h przy deklarowanym poborze 9,0 m³/h (pkt I.12 RZGW), podczas gdy #prawo[§ 3 ust. 1 pkt 73 rozporządzenia RM z dnia 10 września 2019 r. (Dz.U. 2019 poz. 1839)] odnosi próg 10 m³/h do „zdolności poboru” urządzenia. Dodatkowo w kontekście rozważań RDOŚ co do #prawo[§ 3 ust. 1 pkt 73 i 74] (postanowienie z 29 października 2026 r., s. 5) przywołana z zał. 17a (s. 6 projektu / s. 10 pliku zbiorczego) odległość „ponad 1,1 km” odnosi się do archiwalnych otworów z bazy Państwowej Służby Hydrogeologicznej (CBDH) i nie przesądza o braku innych ujęć w promieniu 500 m.
-- *Zły stan JCWP Moszczanka Właściwa:* teren inwestycji leży w zlewni jednolitej części wód powierzchniowych (JCWP) RW200010254649, której stan ogólny samo RZGW określa w postanowieniu jako zły, a osiągnięcie celów środowiskowych jako zagrożone; wśród wskaźników decydujących o stanie ekologicznym wymienia azot ogólny i amonowy, a wśród presji – nawożenie i depozycję (s. 5; tak samo raport, s. 29 i 140). W tej zlewni planuje się roczną emisję amoniaku 37,7 Mg/rok z kurników (raport, tab. 46, s. 193), a łącznie z chlewnią 50,5 Mg/rok (zał. 19h). RZGW stwierdziło wprawdzie, że inwestycja nie wpłynie negatywnie na cele środowiskowe (s. 8), lecz uczyniło to ogólnie, bez odniesienia się do emisji amoniaku i jego depozycji w zlewni. Tymczasem ewentualne zagrożenie tych celów wymagałoby spełnienia przesłanek z #prawo[art. 68 pkt 1, 3 i 4 Prawa wodnego], w tym nadrzędnego interesu publicznego, w zw. z #prawo[art. 81 ust. 3 ustawy OOŚ].
+- *Zły stan JCWP Moszczanka Właściwa:* teren inwestycji leży w zlewni jednolitej części wód powierzchniowych (JCWP) RW200010254649, której stan ogólny samo RZGW określa w postanowieniu jako zły, a osiągnięcie celów środowiskowych jako zagrożone; wśród wskaźników decydujących o stanie ekologicznym wymienia azot ogólny i amonowy, a wśród presji – nawożenie i depozycję (s. 5; tak samo raport, s. 29 i 140). W tej zlewni planuje się roczną emisję amoniaku 37,7 Mg/rok z kurników (raport, tab. 46, s. 193), a łącznie z chlewnią 50,5 Mg/rok (zał. 19h). RZGW stwierdziło wprawdzie, że inwestycja nie wpłynie negatywnie na cele środowiskowe (s. 8), lecz bez odniesienia się do emisji amoniaku i jego depozycji w zlewni. Ewentualne zagrożenie tych celów wymagałoby spełnienia przesłanek z #prawo[art. 68 pkt 1, 3 i 4 Prawa wodnego], w tym nadrzędnego interesu publicznego, w zw. z #prawo[art. 81 ust. 3 ustawy OOŚ].
 
 == Gospodarka pomiotem (6 594–8 007 Mg/rok) i braki umowy (zał. 13)
 
-Ilość pomiotu podaje sam raport (s. 141–142). RZGW zakazało nawożenia nim pól (pkt I.22) i odnotowało, że „mimo wezwań” inwestor nie przedstawił zapewnień innych odbiorców, bo „nie ma chętnych” (s. 8). Jedynym dokumentem mającym potwierdzać zagospodarowanie całości pomiotu pozostaje „Umowa zbycia nawozu naturalnego” z dnia 25 listopada 2025 r. (zał. 13, wpisana odręcznie ilość 9 000 Mg/rok, określana przez inwestora jako przedwstępna w uzupełnieniu z dnia 29 lipca 2026 r., wpływ 11 sierpnia 2026 r., Ad. 7), w której nie wypełniono okresu obowiązywania, rodzaju nawozu (puste pole przed „w ilości”), zawartości azotu („–”) ani formy rozliczenia (pkt 4), a sam wzór ma podwójną numerację pkt 3). Ponadto PPIS w uzasadnieniu opinii z dnia 6 listopada 2026 r. (ON-ZNS.90281.23.2026, s. 7) wykluczył magazynowanie obornika w kurnikach (wbrew pkt II.17 RDOŚ i pkt I.23 RZGW), z czego inwestor odmówił rezygnacji w piśmie z dnia 25 września 2026 r. (wpływ 1 października 2026 r., Ad. 1, s. 2).
+Według raportu (s. 141–142) ferma wytworzy od 6 594 do 8 007 Mg obornika rocznie, zależnie od przyjętego wskaźnika. Cały ma trafiać do biogazowni, a akta nie wskazują żadnej pewnej drogi zastępczej:
+- *Pola:* RZGW zakazało nawożenia obornikiem (pkt I.22).
+- *Inni odbiorcy:* mimo wezwań RZGW inwestor nie przedstawił zapewnień innych rolników, tłumacząc, że „obecnie nie ma chętnych na odbiór tego nawozu” (postanowienie RZGW, s. 8).
+- *Przechowanie w kurnikach:* RDOŚ dopuścił je awaryjnie (pkt II.17), a RZGW zakazało magazynowania tylko poza budynkami (pkt I.23). Inwestor bronił tego rozwiązania 25 września (Ad. 1, s. 1–2), lecz 6 listopada 2026 r. PPIS uznał je za „niedopuszczalne” (uzasadnienie opinii ON-ZNS.90281.23.2026, s. 7).
 
-Przedłożona umowa nie potwierdza wiążąco odbioru pomiotu, a zmiany akt po 17 lipca 2026 r. (w tym wpływ opinii Marszałka) uzasadniają uzyskanie nowego postanowienia RZGW obejmującego ocenę zdolności poboru studni i wpływu na cele środowiskowe JCWP.
+Wszystko zależy więc od jednego dokumentu: „Umowy zbycia nawozu naturalnego” z dnia 25 listopada 2025 r. (zał. 13). Wpisano w niej 9 000 Mg/rok, ale puste pozostały okres obowiązywania, rodzaj nawozu i forma rozliczenia (pkt 4), a w miejscu zawartości azotu jest kreska. Sam inwestor nazywa ją umową „przedwstępną” (uzupełnienie z dnia 29 lipca 2026 r., Ad. 7).
 
-= Status chlewni na dz. nr 214 i obiektów na dz. nr 130 (weryfikacja w rejestrach Urzędu)
+Umowa nie potwierdza więc wiążąco odbioru obornika. Razem ze zmianami akt po 17 lipca 2026 r. uzasadnia to nowe postanowienie RZGW, obejmujące także zdolność poboru studni i wpływ na cele JCWP.
+
+= Status chlewni na dz. nr 214 i obiektów na dz. nr 130
 
 Analiza skumulowana w raporcie opiera się na założeniu, że sąsiednia chlewnia inwestora na dz. nr 214 (decyzja środowiskowa z dnia 17 maja 2018 r., znak: RB.6220.6.19.2017.MJ) jest „w trakcie realizacji” (raport, s. 198). Tymczasem w uzupełnieniu z dnia 29 lipca 2026 r. (wpływ 11 sierpnia 2026 r., Ad. 8, s. 4) sam inwestor oświadczył, że „w najbliższym czasie […] nie widzi perspektyw do postawienia budynków” chlewni i dopiero wystąpił o warunki zabudowy. Potwierdzają to dane z publicznego rejestru RWDZ GUNB (*załącznik nr 1*): wniosek o pozwolenie na budowę (GBR.6740.810.2019.JA z dnia 30 sierpnia 2019 r.) pozostawiono bez rozpatrzenia, a pozwolenie na budowę dla tej działki w rejestrze nie figuruje.
 
-Kwestia aktualności decyzji środowiskowej z 2018 r. (upływ 6-letniego terminu z #prawo[art. 72 ust. 3 ustawy OOŚ], liczonego od daty jej ostateczności – której na skanie w aktach brak – wobec braku informacji o postanowieniu z #prawo[art. 72 ust. 4–4a]) oraz dat wydania decyzji WZ dla „Osady Modrzewek” wymaga weryfikacji w rejestrach własnych Urzędu i wiążącego ujednolicenia założeń: w razie odstąpienia od realizacji chlewni zachodni pas zieleni wymaga wpisania wprost do sentencji decyzji (zamiast uzasadnienia RDOŚ, s. 9), natomiast przy pozostawieniu chlewni w kumulacji niezbędne jest rzetelne przeliczenie emisji (#z0 dla promienia 485 m) oraz wyjaśnienie pominiętego chowu na dz. nr 130 (na co zwrócił uwagę Marszałek w pkt 11 i 18 opinii).
+Kwestia aktualności decyzji środowiskowej z 2018 r. (upływ 6-letniego terminu z #prawo[art. 72 ust. 3 ustawy OOŚ], liczonego od daty jej ostateczności – której na skanie w aktach brak – wobec braku informacji o postanowieniu z #prawo[art. 72 ust. 4–4a]) oraz dat wydania decyzji WZ dla „Osady Modrzewek” wymaga weryfikacji w rejestrach własnych Urzędu i wiążącego ujednolicenia założeń: w razie odstąpienia od realizacji chlewni zachodni pas zieleni wymaga wpisania wprost do sentencji decyzji (zamiast uzasadnienia RDOŚ, s. 9), natomiast przy pozostawieniu chlewni w kumulacji niezbędne jest rzetelne przeliczenie emisji (#z0 dla promienia 485 m) oraz wyjaśnienie pominiętego chowu na dz. nr 130 (opinia Marszałka, pkt 11 i 18).
 
 #heading(numbering: none)[Zestawienie rozbieżności w materiale dowodowym]
 
-#[
+#block(breakable: false)[
 #set text(size: 8.2pt)
 #set par(justify: false, leading: 0.46em)
 #table(
@@ -443,7 +425,7 @@ Ponieważ moja nieruchomość leży poza wyznaczonym w sprawie buforem 100 m, fo
   *Załączniki:* \
   1. Wyciąg z publicznego Rejestru Wniosków, Decyzji i Zgłoszeń GUNB dla wniosku GBR.6740.810.2019.JA (dz. nr 214, obręb 0023 Modrzewek).
   2. Mapa sytuacyjna terenu przedsięwzięcia i działek osiedla „Osada Modrzewek” z tabelą odległości.
-  3. Plan osiedla „Osada Modrzewek” – wydruk ze strony studioawwa.com (całość planu oraz powiększenie Etapu I i II).
+  3. Plan osiedla „Osada Modrzewek” – wydruk ze strony studioawwa.com (całość i powiększenie).
   4. Analiza mapy akustycznej (zał. 18c, wys. 4 m, pora dnia): wycinek oryginału, zestawienie ekranów oraz poglądowe nałożenie izofony 50 dB na granice działek „Osady Modrzewek”.
 ]
 
