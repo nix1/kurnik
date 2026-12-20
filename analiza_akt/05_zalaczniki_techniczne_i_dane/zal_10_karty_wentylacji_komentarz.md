@@ -58,7 +58,7 @@ Karta katalogowa wentylatora ściennego **Big Dutchman `BD-VC130-3-1,50HP`** (`z
 
 ### 3.4. Bilans rzeczywistych mocy akustycznych całej fermy (analiza pod Fazę 2)
 
-Zestawienie wartości przyjętych w `zał. 18` z wartościami katalogowymi (`zał. 10`) i standardami polskich operatów (ITB 338 / IOŚ / dyrektywa 2000/14/WE):
+Zestawienie wartości przyjętych w `zał. 18` z wartościami katalogowymi (`zał. 10`), zweryfikowanymi polskimi decyzjami IPPC (pkt 3.5) oraz wytycznymi `ITB 338` / dyrektywą `2000/14/WE`:
 
 | Źródło hałasu | Model inwestora (`zał. 18`) | Prawidłowe `LwA` | Uwagi krytyczne |
 | :--- | :---: | :---: | :--- |
@@ -75,7 +75,7 @@ Zestawienie wartości przyjętych w `zał. 18` z wartościami katalogowymi (`za�
   - *„Triac zwolni wentylatory w nocy”:* brak danych `LwA` producenta dla niższych obrotów w `zał. 10`, w tropikalną noc (135–156 t biomasy/halę przy wyłączonych szczytowych) dachowe muszą pracować na 100%, a warunek RDOŚ `pkt III.1` nie ogranicza obrotów.
   - *„Zamontujemy tłumiki kanałowe w kominach”:* realne tłumiki `Ø 820 mm` dają zwykle `5–8 dB` (rzadko `10 dB`), zwiększają opory przepływu (spadek wydajności → częstsze załączanie szczytowych `89 dB`) i nie figurują dziś w `zał. 10`, raporcie ani w `pkt III.1` RDOŚ.
 
-### 3.5. Zweryfikowane źródła katalogowe producentów (dowody porównawcze pod Fazę 2)
+### 3.5. Zweryfikowane źródła katalogowe producentów i polskie decyzje IPPC (dowody porównawcze pod Fazę 2)
 
 1. **Big Dutchman Polska — aktualny katalog *„Kominy wyciągowe”* (wyd. `pl 4/2026`, s. 6 i 8):**
    - Źródło: `https://cdn.bigdutchman.com/fileadmin/content/egg-poultry-pig/products/pl/Chow-drobiu-Hodowla-trzody-Systemy-sterowania-mikroklimatem-Exhaust-air-chimneys-Big-Dutchman-pl.pdf`
