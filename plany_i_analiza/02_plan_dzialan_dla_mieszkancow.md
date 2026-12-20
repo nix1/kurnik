@@ -22,7 +22,7 @@
 
 ### A. Dokumentowanie faktów w terenie (bardzo pomocne przed konsultacjami)
 - [ ] **Inwentaryzacja prywatnych studni mieszkańców w promieniu 500 m** od działek `215` i `216/2` (adres/nr działki, przybliżona głębokość, sposób korzystania) — raport inwestora powołuje się wyłącznie na archiwalne otwory z bazy państwowej oddalone o ponad 1,1 km, więc potwierdzenie lokalnych studni w terenie ma duże znaczenie.
-- [ ] **Dokumentacja dróg dojazdowych (`dz. 285, 286, 287`):** zdjęcia szerokości jezdni, poboczy, braku chodników, zakrętów i wyjazdów z posesji (w kontekście przyszłego ruchu ciężarówek).
+- [ ] **Dokumentacja dróg dojazdowych (`dz. 285, 286, 287`):** zdjęcia i pomiary szerokości jezdni, stanu nawierzchni, poboczy / braku mijanek, ostrych zakrętów i wyjazdów z posesji (w kontekście możliwości mijania się zestawów ciężarowych i nośności dróg wiejskich).
 - [ ] **Obserwacje przyrodnicze w sąsiedztwie OChK Doliny Wolbórki (ok. 20 m od inwestycji):** zdjęcia/nagrania z datą i lokalizacją spotykanych gatunków ptaków, nietoperzy, płazów, gadów i ssaków.
 - [ ] **Weryfikacja dokumentów dla „Osady Modrzewek”:** ustalenie przez właścicieli/zainteresowanych dokładnych dat i zakresu wydanych decyzji o warunkach zabudowy (WZ) oraz udokumentowanie istniejącej infrastruktury (przyłącza, sieć wodociągowa).
 
