@@ -1,191 +1,461 @@
 // ─── Dane do uzupełnienia ──────────────────────────────────
-// Adres do doręczeń elektronicznych (e-Doręczenia), format AE:PL-XXXXX-XXXXX-XXXXX-XX.
-// Dopóki jest none, w piśmie widać czerwone pole do uzupełnienia.
 #let ade = "AE:PL-21613-13734-TUJIJ-28"
-// Data pisma, np. "15 grudnia 2026 r."; none = puste miejsce do wpisania ręcznie.
-#let data-pisma = "11 grudnia 2026 r."
+#let data-pisma = "21 grudnia 2026 r."
+#let znak = "ZOS.6220.10.2025.MJ"
 
 #set document(
-  title: "Pismo w sprawie ZOS.6220.10.2025.MJ – Burmistrz Wolborza",
+  title: "Pismo do akt sprawy " + znak + " – Burmistrz Wolborza",
   author: "Paweł Sierszeń",
 )
 
-#let ink = rgb("#111827")
-#let muted = rgb("#4b5563")
-#let navy = rgb("#1e3a5f")
-#let rule = rgb("#d1d5db")
+// ─── Styl ──────────────────────────────────────────────────
+#let szary = luma(85)
+#let linia = 0.5pt + luma(150)
+#let akcent = rgb("#8b1e1e")
+#let granat = rgb("#1e3a5f")
+#let tlo-ramki = luma(248)
+#let nbsp = "\u{00A0}"
 
-#let ade-text = if ade == none {
-  box(fill: rgb("#fee2e2"), outset: (y: 2pt), inset: (x: 3pt))[#text(fill: rgb("#b91c1c"), weight: "bold")[AE:PL-#h(2.4cm) (uzupełnić)]]
-} else { ade }
+#let D1 = box[D#sub(typographic: false, size: 0.72em)[1]]
+#let Da = box[D#sub(typographic: false, size: 0.72em)[a]]
+#let z0 = box[z#sub(typographic: false, size: 0.72em)[0]]
 
 #set page(
   paper: "a4",
-  margin: (top: 2.0cm, bottom: 2.0cm, left: 2.3cm, right: 2.0cm),
+  margin: (top: 2.35cm, bottom: 2.15cm, x: 2.4cm),
+  header-ascent: 35%,
+  header: context {
+    let nr = here().page()
+    if nr > 1 {
+      let czesci = heading.where(level: 1)
+      let na-stronie = query(czesci).filter(h => h.location().page() == nr)
+      let wczesniej = query(czesci).filter(h => h.location().page() < nr)
+      let biezaca = if wczesniej.len() > 0 { wczesniej.last() } else { na-stronie.at(0, default: none) }
+      if na-stronie.len() > 0 and na-stronie.first().location().position().y < 3.2cm {
+        biezaca = na-stronie.first()
+      }
+      set text(size: 9pt, fill: szary)
+      set par(justify: false)
+      [Znak sprawy: #znak]
+      h(1fr)
+      if biezaca != none {
+        if biezaca.numbering != none [Część #numbering("I", ..counter(heading).at(biezaca.location()))]
+        else { biezaca.body }
+      }
+      v(-5pt)
+      line(length: 100%, stroke: linia)
+    }
+  },
   footer: context {
-    set text(size: 8pt, fill: muted)
-    [ZOS.6220.10.2025.MJ · Paweł Sierszeń]
+    set text(size: 9pt, fill: szary)
+    [Paweł Sierszeń, pismo z dnia #data-pisma]
     h(1fr)
     [Strona #counter(page).display() z #counter(page).final().first()]
   },
 )
 
-#set text(font: ("Helvetica Neue", "Arial"), size: 10pt, lang: "pl", fill: ink)
-#set par(justify: true, leading: 0.62em, spacing: 0.9em)
-#set list(indent: 4pt, body-indent: 6pt, spacing: 0.6em)
-#set enum(indent: 4pt, body-indent: 6pt, spacing: 0.7em)
+#set text(font: "Libertinus Serif", size: 10.6pt, lang: "pl", fill: black)
+#set par(justify: true, leading: 0.68em, spacing: 0.9em)
+#set list(indent: 4pt, body-indent: 7pt, spacing: 0.55em, marker: [–])
+#set enum(indent: 4pt, body-indent: 7pt, spacing: 0.7em)
 
-#show heading.where(level: 2): it => block(breakable: false, above: 14pt, below: 6pt)[
+#let prawo(tresc) = text(style: "italic", tresc)
+
+#let wzor-id = "\b(W\.)?[A-ZŚŁ]{2,}(\.\d+)+\.\d{4}\.[\p{L}\d]+(\.\d+)?|AE:PL(-[A-Z\d]+)+|RPW/\d+/\d{4}-[A-Z\d]+|\bRW\d{6,}|\bE\d{3}(–E\d{3})?\b"
+#show regex(wzor-id): it => box(text(font: "DejaVu Sans Mono", size: 0.83em, it))
+
+#show regex("\b(art|ust|pkt|poz|zał|nr|s|dz|ok|tj|t\.j|Dz\.U|pl|tel|tab|rozdz|ew)\. | (nr|pkt) \d|§ |\b[aiouwzAIOUWZ] "): it => it.text.replace(" ", nbsp)
+#show regex("\b\d{1,2} (stycznia|lutego|marca|kwietnia|maja|czerwca|lipca|sierpnia|września|października|listopada|grudnia)\b|\b\d{4} r\."): it => it.text.replace(" ", nbsp)
+#show regex("\d+([ \u{00A0}]\d{3})*(,\d+)?(–\d+([ \u{00A0}]\d{3})*(,\d+)?)?[ \u{00A0}](µg/m³|m³/rok|m³/h|dm³/s|m³|m²|(Mg/rok|Mg|dB|ha|DJP|kg|km²|kVA|kW|m|l)\b)|\d+(,\d+)?[a-z]?–\d+(,\d+)?[a-z]?\b"): box
+
+// ─── Nagłówki: I. → I.1. ──────────────────────────────────
+#set heading(numbering: (..n) => {
+  let n = n.pos()
+  if n.len() == 1 { numbering("I.", ..n) }
+  else { numbering("I.1.", ..n) }
+})
+
+#let numer(it) = if it.numbering != none { counter(heading).display(it.numbering) }
+
+#let naglowek(it, rozmiar, szer, above, below, kreska: false) = block(
+  width: 100%, breakable: false, sticky: true, above: above, below: below,
+  stroke: if kreska { (bottom: 0.8pt + black) },
+  inset: if kreska { (bottom: 4.5pt) } else { 0pt },
+)[
+  #set par(justify: false, leading: 0.48em)
+  #set text(size: rozmiar, weight: "bold", hyphenate: false)
+  #if it.numbering == none { it.body } else {
+    grid(columns: (szer, 1fr), numer(it), it.body)
+  }
+]
+#show heading.where(level: 1): it => naglowek(it, 12pt, 2.0em, 17pt, 9pt, kreska: true)
+#show heading.where(level: 2): it => naglowek(it, 10.7pt, 2.7em, 13pt, 6pt)
+
+// ─── Spis treści ───────────────────────────────────────────
+#show outline.entry: it => {
+  let h = it.element
+  let glowny = it.level == 1
+  let nr = if h.numbering != none { numbering(h.numbering, ..counter(heading).at(h.location())) }
+  let tytul = if nr == none { grid.cell(colspan: 2, h.body) } else { h.body }
+  block(above: if glowny { 6.5pt } else { 4pt }, below: 0pt, link(h.location(), {
+    set par(justify: false, leading: 0.42em)
+    set text(size: 9.6pt, weight: if glowny { "bold" } else { "regular" }, hyphenate: false)
+    grid(
+      columns: (2.7em, 1fr, 2em),
+      ..(if nr != none { (nr,) }), tytul, align(right + bottom, it.page()),
+    )
+  }))
+}
+
+// ─── Helper do wykresów ────────────────────────────────────
+#let ramka-wykresu(tytul, cialo, podpis: none) = block(
+  width: 100%, breakable: false, above: 8pt, below: 8pt,
+  stroke: 0.45pt + luma(170), fill: tlo-ramki, inset: (x: 9pt, y: 7pt),
+)[
   #set par(justify: false)
-  #text(size: 10.5pt, weight: "bold", fill: navy, it.body)
-]
-#show heading.where(level: 3): it => block(breakable: false, above: 12pt, below: 5pt)[
-  #set par(justify: false)
-  #text(size: 10pt, weight: "bold", it.body)
-]
-
-// ─── Data i miejscowość ────────────────────────────────────
-#align(right)[
-  Modrzewek, #if data-pisma == none [dnia #box(width: 1.2cm, stroke: (bottom: 0.5pt + muted)) grudnia 2026 r.] else [#data-pisma]
+  #text(size: 8.8pt, weight: "bold", fill: luma(35))[#tytul]
+  #v(5pt)
+  #cialo
+  #if podpis != none {
+    v(4pt)
+    text(size: 7.7pt, fill: szary)[#podpis]
+  }
 ]
 
-#v(8pt)
+// ─── Nagłówek pisma ────────────────────────────────────────
+#align(right)[Modrzewek, #data-pisma]
 
-// ─── Nadawca i adresat ─────────────────────────────────────
-#grid(
-  columns: (1fr, 1fr),
-  column-gutter: 1.2cm,
-  [
-    #set par(justify: false)
-    #text(size: 8pt, fill: muted, weight: "medium")[NADAWCA] \
-    *Paweł Sierszeń* \
-    Modrzewek 53a, 97-320 Wolbórz \
-    tel. +48 607 947 496 \
-    #text(size: 9pt)[adres do doręczeń elektronicznych:] \
-    #ade-text
-  ],
-  [
-    #set par(justify: false)
-    #text(size: 8pt, fill: muted, weight: "medium")[ADRESAT] \
-    *Burmistrz Wolborza* \
-    Urząd Miejski w Wolborzu \
-    pl. Jagiełły 28, 97-320 Wolbórz \
-    #text(fill: muted)[Referat Ochrony Środowiska]
-  ],
-)
+#v(2pt)
 
-#v(10pt)
-
-#block(width: 100%, stroke: (left: 2pt + navy), inset: (left: 9pt, y: 3pt))[
-  #set par(justify: false)
-  *Znak sprawy: ZOS.6220.10.2025.MJ* \
-  Postępowanie w sprawie wydania decyzji o środowiskowych uwarunkowaniach dla budowy 6 kurników (471 000 szt. brojlerów w cyklu, 1 884 DJP) na dz. nr 215 i 216/2, obręb 0023 Modrzewek
+#block[
+  #set par(justify: false, leading: 0.52em)
+  *Paweł Sierszeń* \
+  Modrzewek 53a, 97-320 Wolbórz \
+  tel. +48 607 947 496 \
+  e-Doręczenia: #ade
 ]
 
-#v(10pt)
+#pad(left: 55%)[
+  #set par(justify: false, leading: 0.52em)
+  *Burmistrz Wolborza* \
+  Urząd Miejski w Wolborzu \
+  pl. Jagiełły 28, 97-320 Wolbórz \
+  #text(style: "italic")[Referat Ochrony Środowiska]
+]
+
+#v(5pt)
+
+#block(width: 100%, stroke: (y: linia), inset: (y: 7pt))[
+  #set par(justify: false, leading: 0.52em)
+  #grid(
+    columns: (auto, 1fr), column-gutter: 12pt, row-gutter: 6pt,
+    [*Znak sprawy:*], [*#znak*],
+    [*Dotyczy:*], [decyzji o środowiskowych uwarunkowaniach dla budowy 6 kurników (maksymalna łączna początkowa obsada 471 000 szt. brojlerów, 1 884 DJP) na działkach nr 215 i 216/2, obręb 0023 Modrzewek],
+  )
+]
+
+#v(7pt)
 
 #align(center)[
-  #set par(justify: false)
-  #text(size: 12pt, weight: "bold", fill: navy)[
-    Uwagi dotyczące przeszkód w wydaniu decyzji \ oraz wniosek o udostępnienie informacji
+  #set par(justify: false, leading: 0.52em)
+  #text(size: 13pt, weight: "bold")[
+    PISMO DO AKT SPRAWY \
+    Zestawienie rozbieżności w materiale dowodowym
   ]
 ]
 
-#v(6pt)
+#v(5pt)
 
 Szanowny Panie Burmistrzu,
 
-w piśmie z 10 grudnia 2026 r. (znak: ZOS.604.5.2026.MJ) Urząd poinformował, że obwieszczenie z art. 33 ust. 1 ustawy z dnia 3 października 2008 r. o udostępnianiu informacji o środowisku i jego ochronie, udziale społeczeństwa w ochronie środowiska oraz o ocenach oddziaływania na środowisko (t.j. Dz.U. 2026 poz. 670, dalej: _ustawa OOŚ_) zostanie opublikowane po zgromadzeniu pełnego materiału dowodowego. Postępowanie dowodowe nadal trwa.
+w nawiązaniu do pisma z dnia 10 grudnia 2026 r. (znak: ZOS.604.5.2026.MJ) oraz udostępnienia akt sprawy wraz z załącznikami, jako mieszkaniec Modrzewka przekazuję do akt zwięzłe zestawienie istotnych rozbieżności, które ujawniają się po zestawieniu tekstu głównego raportu z załącznikami obliczeniowymi, archiwalnym raportem chlewni z 2017 r. oraz dotychczasowymi stanowiskami organów.
 
-Jako mieszkaniec Modrzewka wskazuję poniżej siedem okoliczności wynikających z akt sprawy i rejestrów publicznych. Moim zdaniem nie da się ich usunąć poprawkami redakcyjnymi raportu. Wydanie decyzji bez ich wyjaśnienia naruszałoby art. 7, art. 77 § 1 i art. 80 ustawy z dnia 14 czerwca 1960 r. – Kodeks postępowania administracyjnego (t.j. Dz.U. 2025 poz. 1691, dalej: _KPA_) oraz art. 80–81 ustawy OOŚ.
+Pomijam w niniejszym piśmie kwestie wymagające wyjaśnienia, doprecyzowania lub uspójnienia wskazane w obszernej opinii Marszałka Województwa Łódzkiego z dnia 25 listopada 2026 r. (KLSIV.7220.57.2025.KM), skupiając się na rozbieżnościach, do których żaden z organów uzgadniających dotąd się nie odniósł – sama opinia Marszałka wpłynęła bowiem już po stanowiskach RDOŚ, RZGW i PPIS.
 
-== 1. Opinia Marszałka Województwa Łódzkiego – 23 nierozstrzygnięte zastrzeżenia
+Pismo ma charakter wyłącznie dowodowy i nie wymaga odrębnej odpowiedzi; formalne uwagi społeczeństwa (#prawo[art. 37 ustawy OOŚ]) oraz wniosek o rozprawę administracyjną (#prawo[art. 36]) zostaną złożone po publikacji obwieszczenia z #prawo[art. 33 ust. 1]. Numery stron raportu odnoszą się do wersji ujednoliconej z dnia 5 sierpnia 2026 r., a numery stron pozostałych dokumentów – do stron plików znajdujących się w udostępnionych aktach.
 
-Opinia Marszałka z 25 listopada 2026 r. (znak: KLSIV.7220.57.2025.KM) wpłynęła 26 listopada 2026 r., już po wydaniu uzgodnień i opinii RZGW, RDOŚ i PPIS. Organy te nie mogły się więc do niej odnieść. Opinia zawiera 23 zastrzeżenia, m.in.:
-- pominięcie konkluzji *BAT 32* (brojlery) i powołanie *BAT 31* (kury nioski) oraz sprzeczność BAT 28 z BAT 31,
-- błędy w obliczeniu emisji amoniaku – po korekcie wskazanej przez Marszałka wskaźnik wynosi 0,081 kg/szt./rok, czyli więcej niż przyjęte w raporcie 0,08 kg (s. 4 opinii),
-- błędy w modelowaniu odorów i brak oceny kumulacji,
-- brak lokalizacji stanowisk pomiarowych – wg Marszałka ich brak „będzie skutkował odmową wydania pozwolenia zintegrowanego”.
+#block(above: 11pt, breakable: false)[
+  #text(size: 10.5pt, weight: "bold")[Układ pisma]
+  #v(-2pt)
+  #outline(title: none, depth: 2)
+]
 
-Marszałek przypomina też (s. 9), że niespełnienie najlepszych dostępnych technik lub niedotrzymanie standardów jakości środowiska „obliguje organ właściwy do udzielenia pozwolenia zintegrowanego do odmowy jego udzielenia” (art. 186 ust. 1 pkt 1 w zw. z art. 204 ust. 1 ustawy z dnia 27 kwietnia 2001 r. – Prawo ochrony środowiska, t.j. Dz.U. 2026 poz. 1453, dalej: _POŚ_; konkluzje BAT: decyzja wykonawcza Komisji (UE) 2017/302 z 15 lutego 2017 r.).
+= Kwestie z zakresu właściwości RDOŚ w Łodzi
 
-== 2. Zły stan wód JCWP Moszczanka Właściwa – art. 81 ust. 3 ustawy OOŚ
+== Rozbieżności w postanowieniu RDOŚ z dnia 29 października 2026 r.
 
-Z raportu (s. 28–31) i uzgodnienia RZGW z 17 lipca 2026 r. wynika, że inwestycja leży w zlewni *JCWP RW200010254649 Moszczanka Właściwa*, która jest w złym stanie i jest zagrożona nieosiągnięciem celów środowiskowych, m.in. z powodu presji azotu, fosforu i BZT#sub(typographic: false, size: 0.75em)[5].
+Postanowienie uzgadniające RDOŚ (znak: WOOŚ.4221.146.2025.MŁo.10) zawiera wewnętrzne niespójności, które uniemożliwiają jego bezpośrednie przeniesienie do sentencji decyzji środowiskowej:
+- w pkt I.1 (s. 1) uzgodniono realizację sześciu budynków inwentarskich, natomiast w pkt III.1 (s. 4) nałożono warunek zaprojektowania i wykonania „cztery budynki inwentarskie”,
+- w pkt II.28 (s. 4) dopuszczono pracę wentylatorów szczytowych wyłącznie w porze dziennej (zgodnie z raportem, s. 208, i opinią PPIS, s. 7), podczas gdy uzasadnienie na s. 9 zakłada ich działanie ciągłe w porze dnia i nocy,
+- w pkt III.7 (s. 5) określono dwa odcinki betonowego płotu o wysokości min. 5 m przy dz. nr 216/3 (min. 95 m na granicy południowej i min. 30 m na południowo-wschodniej, łącznie min. 125 m), podczas gdy model obliczeniowy (zał. 18a i 18c) zawiera trzy odcinki o łącznej długości ok. 152 m: ekran nr 1 (ok. 98,2 m wzdłuż północnej granicy dz. nr 216/3), ekran nr 2 (ok. 11,0 m) oraz ekran nr 6 (ok. 42,6 m wzdłuż zachodniej granicy dz. nr 216/3, na styku z dz. nr 216/2); raport (s. 210) wymienia wprawdzie ekrany nr 1, 2 i 6, ale w wyliczeniu dwukrotnie powtarza 15 m na granicy południowo-wschodniej obok 95–100 m na południowej – nie da się więc jednoznacznie ustalić, który odcinek warunku odpowiada któremu odcinkowi modelu (zestawienie w *załączniku nr 4*),
+- w pkt III.8 (s. 5) ustalono zasoby eksploatacyjne studni na Q#sub[e]~=~Q#sub[max]~=~9,0 m³/h (wobec wydajności dopuszczalnej 24,0 m³/h wyznaczonej w projekcie robót geologicznych – zał. 17a), a uzasadnienie na s. 9 zakłada wykonanie zachodniego pasa zieleni izolacyjnej dopiero w razie rezygnacji z budowy sąsiedniej chlewni, bez zapisania tego zastrzeżenia w sentencji (pkt II.30).
 
-Inwestor planuje odprowadzać ok. *15 000 m³ wód opadowych rocznie* z ok. 2,5 ha powierzchni uszczelnionych – bez podczyszczania i retencji – w pobliżu rowu melioracyjnego oddalonego o 4 m od hal. Do tego dochodzi depozycja części z 37,7 Mg amoniaku emitowanego rocznie. Zagraża to osiągnięciu celów środowiskowych z art. 56 ustawy z dnia 20 lipca 2017 r. – Prawo wodne (t.j. Dz.U. 2026 poz. 1335).
+Bez uprzedniego sprostowania omyłki w pkt III.1 i wyjaśnienia rozbieżności co do ekranów akustycznych, parametrów studni oraz zachodniego pasa zieleni przeniesienie warunków RDOŚ do decyzji stwarza bezpośrednie ryzyko jej wadliwości.
 
-Zgodnie z art. 81 ust. 3 ustawy OOŚ, jeżeli z oceny wynika, że przedsięwzięcie wpływa negatywnie na możliwość osiągnięcia celów środowiskowych z art. 56, 57, 59 i 61 Prawa wodnego, organ *odmawia* zgody na jego realizację, o ile nie są spełnione warunki z art. 68 pkt 1, 3 i 4 Prawa wodnego. Jednym z nich jest nadrzędny interes publiczny (pkt 3), którego prywatna ferma towarowa nie realizuje.
+== Modelowanie powietrza i kumulacji (zał. 19a–19i wobec zał. 15)
 
-== 3. Gaz LPG – próg zakładu o zwiększonym ryzyku (50 Mg)
-
-Inwestycja obejmuje *19 zbiorników LPG po 6 700 l* (razem 127 300 l). Raport (s. 55 i 127) podaje 48,654 Mg gazu, czyli 1,3 Mg poniżej progu 50 Mg. Wynik ten uzyskano, zakładając napełnienie zbiorników tylko w 70%. Na s. 127 raportu czytamy, że „koryguje się zapis maksymalnej ilości trzymanego gazu”, a uzasadnienie postanowienia RZGW z 17.07.2026 r. opisuje jeszcze 20 zbiorników – co przy tym samym założeniu daje 51,2 Mg.
-
-Limit 70% nie wynika z żadnego przepisu. Zgodnie z § 44 rozporządzenia Ministra Rozwoju i Technologii z 17 grudnia 2021 r. w sprawie warunków technicznych dozoru technicznego dla niektórych urządzeń ciśnieniowych (Dz.U. 2022 poz. 68) zbiornik stały na propan-butan wolno napełnić do *85% pojemności*. Daje to *ok. 59 Mg gazu* (127 300 l × 0,85 × 0,546 kg/l – gęstość przyjęta w raporcie), czyli więcej niż próg *50 Mg* dla zakładu o zwiększonym ryzyku (poz. 18 tabeli 2 rozporządzenia Ministra Rozwoju z 29 stycznia 2016 r. w sprawie rodzajów i ilości substancji niebezpiecznych decydujących o zaliczeniu zakładu do zakładu o zwiększonym lub dużym ryzyku, Dz.U. 2016 poz. 138). Zgodnie z art. 248 ust. 2 POŚ o kwalifikacji decyduje przewidywana ilość substancji *mogącej znaleźć się w zakładzie*, a nie deklarowany sposób eksploatacji. Ani raport, ani postanowienie RDOŚ (pkt III.3) nie przewidują rozwiązania technicznego ani warunku, który ograniczałby napełnienie do 70%. Przeciwnie – w uzupełnieniu z 27.07.2026 r. (Ad. 3) inwestor wprost potwierdził wyłącznie deklaratywny charakter tego limitu: *„Gaz będzie napełniany na podstawie wskazań przepływomierza zamontowanego na pojeździe dostawczym. Inwestor będzie tankował do 70% objętości lub mniej.”*
-
-Jednocześnie dla 2,35 ha hal i 19 zbiorników gazu nie zapewniono wody do gaszenia pożaru: deklarowane 9 m³/h ze studni to ok. 2,5 dm³/s. Dla obiektów gospodarki rolnej wymagane jest co najmniej 10 dm³/s (strefa pożarowa do 2 000 m²) albo 15 dm³/s (powyżej), a dla zbiorników z gazami palnymi – ilość z tabeli nr 4 (§ 6 ust. 7 i 9 rozporządzenia Ministra Spraw Wewnętrznych i Administracji z 24 lipca 2009 r. w sprawie przeciwpożarowego zaopatrzenia w wodę oraz dróg pożarowych, Dz.U. 2009 nr 124 poz. 1030). Zbiornika przeciwpożarowego nie zaprojektowano.
-
-== 4. Sprzeczności w postanowieniu RDOŚ w Łodzi z 29 października 2026 r. (WOOŚ.4221.146.2025.MŁo.10)
-
-Postanowienia RDOŚ nie da się przenieść do decyzji bez rozstrzygnięcia sprzeczności w samej sentencji:
-- pkt I.1 dotyczy *sześciu* budynków inwentarskich, a pkt III.1 nakazuje wykonać *„cztery budynki inwentarskie”*;
-- pkt II.28 zakazuje nocnej pracy wentylatorów szczytowych, a uzasadnienie (s. 9) zakłada ich pracę ciągłą w dzień i w nocy;
-- pkt III.7 pomija zachodni ekran akustyczny o długości 42,6 m (ekran nr 6), który był częścią obliczeń akustycznych.
-
-== 5. Pomiot kurzy (6 594–8 007 Mg rocznie) – sprzeczne warunki organów i niekompletna umowa
-
-Organy współdziałające zajęły wykluczające się stanowiska co do postępowania z pomiotem (198–215 Mg azotu rocznie):
-- *RZGW* (pkt I.22 postanowienia z 17.07.2026 r.) zakazało nawożenia pól i nakazało przekazywanie całości do biogazowni;
-- *PPIS* (opinia z 06.11.2026 r., s. 7) zakazał magazynowania obornika w kurnikach;
-- *RDOŚ* (pkt II.17) takie magazynowanie dopuścił, a inwestor w piśmie z 25.09.2026 r. odmówił rezygnacji z niego.
-
-Po trzech uzupełnieniach raportu z lipca–września 2026 r., w tym po dodaniu studni głębinowej, RZGW nie wydało nowego postanowienia uzgadniającego. Ograniczyło się do jednozdaniowego pisma z 16.10.2026 r.
-
-Jedyna umowa na odbiór pomiotu (zał. 13, umowa przedwstępna z biogazownią z 25.11.2025 r., z odręcznym wpisem „9000 Mg/rok”) ma puste kluczowe pola: okres obowiązywania, rodzaj nawozu, zawartość azotu i formę rozliczenia. Nie dowodzi więc, że odbiór pomiotu jest zapewniony.
-
-== 6. Hałas – przekroczenie normy w obliczeniach inwestora i pominięta zabudowa
-
-Wydruki obliczeń akustycznych inwestora (zał. 18a i 18c, punkt 1 – granica dz. nr 216/3, zabudowa jednorodzinna) wykazują w porze dnia *50,1 dB przy dopuszczalnych 50,0 dB* (rozporządzenie Ministra Środowiska z 14 czerwca 2007 r. w sprawie dopuszczalnych poziomów hałasu w środowisku, t.j. Dz.U. 2014 poz. 112). W modelu pominięto ponadto:
-- dz. nr 116/3 i 116/4, położone naprzeciwko 24 wentylatorów szczytowych (89 dB) – w opinii akustycznej Burmistrza z 24.07.2025 r. (s. 2) zaliczone do terenów o normie 50/40 dB;
-- osiedle „Osada Modrzewek” (dz. 219/1–219/8, 220/1), dla którego warunki zabudowy wydano przed złożeniem wniosku o kurniki;
-- budynek mieszkalny na dz. 213/5 (pozwolenie na budowę nr 173/2024 z 10.04.2024 r., znak: GBR.6740.135.2024.JA).
-
-== 7. Kumulacja – pominięte fermy drobiu i nieaktualny status chlewni na dz. 214
-
-Z Rejestru Wniosków, Decyzji i Zgłoszeń GUNB (stan na 10.12.2026 r.) wynika, że raport pomija lub błędnie przedstawia obiekty istotne dla oceny oddziaływań skumulowanych (art. 66 ust. 1 ustawy OOŚ, art.~77 §~1~KPA):
-- fermę brojlerów w *Stanisławowie*, ok. 500 m od inwestycji (dz. 210–213, obręb 0028; pozwolenie na budowę nr 479/2020 z 01.07.2020 r., znak: GBR.6740.348.2020.JA; kubatura 13 940 m³);
-- obiekt drobiarski w Modrzewku (dz. 191/9 i 198/3, obręb 0023; pozwolenie na budowę nr 451/2023 z 22.09.2023 r., znak: GBR.6740.379.2023.JA; kubatura 1 489 m³);
-- chlewnię inwestora na *dz. 214* (decyzja środowiskowa z 17.05.2018 r., znak: RB.6220.6.19.2017.MJ), którą raport opisuje jako „w trakcie realizacji”. Tymczasem wniosek o pozwolenie na budowę (GBR.6740.810.2019.JA z 30.08.2019 r.) pozostawiono bez rozpatrzenia, a do 10.12.2026 r. nie wydano żadnego pozwolenia. Zgodnie z art. 72 ust. 3 ustawy OOŚ wniosek o pozwolenie na budowę składa się w ciągu 6 lat od dnia, w którym decyzja środowiskowa stała się ostateczna (do 10 lat, jeżeli przed upływem 6 lat organ wydał postanowienie o aktualności warunków – ust. 4 i 4a). Wniosek pozostawiony bez rozpatrzenia nie zachowuje tego terminu, a nie wiadomo o ponownym wniosku ani o takim postanowieniu. Termin liczony od uostatecznienia decyzji z 17.05.2018 r. upłynął więc w 2024 r., a decyzja nie może być podstawą realizacji tej chlewni.
+Wiarygodność obliczeń rozprzestrzeniania zanieczyszczeń w powietrzu zależy wprost od przyjętego współczynnika szorstkości terenu (#z0), który określa tempo rozpraszania gazów przy ziemi – im wyższe #z0, tym niższe stężenia wylicza model. Zgodnie z #prawo[pkt 2.3 (wzór 2.20) załącznika nr 3 do rozporządzenia MŚ z dnia 26 stycznia 2010 r. (Dz.U. nr 16 poz. 87)] wartość #z0 wyznacza się jako średnią ważoną powierzchnią poszczególnych rodzajów pokrycia terenu w obszarze o promieniu równym pięćdziesięciokrotności wysokości najwyższego emitora (`50 hmax`). Zestawienie aktualnego raportu kurników z własnym raportem chlewni inwestora dla sąsiedniej dz. nr 214 (zał. 15) pokazuje tu zasadniczą niespójność:
 
 #v(2pt)
-#line(length: 100%, stroke: 0.5pt + rule)
+#table(
+  columns: (28%, 36%, 36%),
+  inset: (x: 6.5pt, y: 5pt),
+  stroke: 0.4pt + luma(165),
+  fill: (x, y) => if y == 0 { luma(242) } else { white },
+  [*Parametr*], [*Raport kurników / zał. 19h*], [*Raport chlewni 2017 (zał. 15)*],
+  [Szorstkość terenu #z0],
+  [0,50 m (metoda sektorowa, promień 345 m, założono 25% lasów – s. 146)],
+  [0,102 m (ważenie powierzchniowe, krąg 0,7386 km², tj. promień ok. 485 m, 2,8% lasów – plik „zał. 14 – wyliczenia…”, s. 14)],
+  [Maksimum godzinowe amoniaku (#D1~=~400 µg/m³)],
+  [434,7 µg/m³ poza zakładem, 455,4 µg/m³ na granicy (cała kumulacja – zał. 19h, s. 2)],
+  [527,7 µg/m³ dla samej chlewni przy #z0~=~0,102 m (plik „zał. 14 – wyliczenia…”, s. 17) – wartość jeszcze sprzed korekty z 2017 r.#super[1]],
+  [Stężenie średnioroczne amoniaku (#Da~–~R~=~45 µg/m³)],
+  [32,465 µg/m³ (72,1% #Da~–~R) poza zakładem; 37,658 µg/m³ (83,7% #Da~–~R) na granicy (zał. 19h, s. 2)],
+  [brak kumulacji z kurnikami (dla samej chlewni przed korektą: S#sub[a]~+~R~=~18,05 µg/m³ – plik „zał. 14 – wyliczenia…”, s. 17)],
+  [Benzo(a)piren (kocioł E173)],
+  [max 1h: 0,01 µg/m³ (83,3% #D1~=~0,012 µg/m³; w tab. klasyfikacji zał. 19h: S#sub[mm]~=~0,01604 µg/m³ > #D1); śr. roczne: 0,0001 / 0,0002 µg/m³ wobec #Da~–~R~=~0,0009 µg/m³ (umowne tło 10% wg s. 188, bez pozycji B(a)P w tab. 41)],
+  [max 1h: 0,01179 µg/m³ (98,3% #D1~=~0,012 µg/m³) dla samego kotła przy #z0~=~0,102 m (plik „zał. 14 – wyliczenia…”, s. 17)],
+)
+#v(1pt)
+#text(size: 8.6pt, fill: luma(60))[#super[1] W uzupełnieniu do raportu chlewni (zał. 15, plik „załącznik 14 uzup.pdf”, Ad. 9c) inwestor skorygował błąd zaniżenia emisji z emitora nr 27, podwyższając emisję maksymalną latem z 2,996 do 4,174 mg/s (+39%) oraz średnią z 0,473 do 2,126 mg/s (4,5×); przeliczonych wyników (zał. X1–X2) w udostępnionych aktach brak.]
+#v(2pt)
 
-== Wnioski
+// ─── Wykres 1: NH3 max 1h oraz porównanie promieni 345 m vs 485 m ───
+#ramka-wykresu(
+  [Rys. 1. Maksimum godzinowe amoniaku (NH#sub[3]) oraz obszar wyznaczania szorstkości #z0],
+  grid(
+    columns: (58%, 1fr),
+    column-gutter: 12pt,
+    align: horizon,
+    // Lewy panel: poziomy wykres słupkowy NH3 max 1h (skala 0..560 µg/m³)
+    {
+      set text(size: 8.2pt)
+      let skala = 100% / 560
+      let wiersz(etykieta, val, txt, kol) = grid(
+        columns: (100%,),
+        row-gutter: 2pt,
+        text(size: 8pt)[#etykieta],
+        box(width: 100%, height: 11pt, {
+          place(left + horizon, rect(width: 100%, height: 9pt, fill: luma(236), stroke: none))
+          place(left + horizon, rect(width: val * skala, height: 9pt, fill: kol, stroke: none))
+          place(left + top, dx: 400 * skala, line(length: 11pt, angle: 90deg, stroke: (paint: black, thickness: 0.7pt, dash: (2pt, 1.5pt))))
+          place(left + horizon, dx: val * skala + 3pt, text(size: 7.8pt, weight: "bold", fill: kol)[#txt])
+        }),
+      )
+      stack(
+        spacing: 5.5pt,
+        wiersz([Kumulacja poza zakładem (zał. 19h, #z0~=~0,50 m)], 434.7, [434,7], granat),
+        wiersz([Kumulacja na granicy (zał. 19h, #z0~=~0,50 m)], 455.4, [455,4], granat),
+        wiersz([Sama chlewnia 2017 przed korektą (zał. 15, #z0~=~0,102 m)], 527.7, [527,7], akcent),
+        align(right, text(size: 7.4pt, fill: szary)[linia przerywana: wartość odniesienia #D1~=~400 µg/m³]),
+      )
+    },
+    // Prawy panel: schemat dwóch okręgów 345 m vs 485 m
+    align(center, {
+      let r-duzy = 16.5mm
+      let r-maly = r-duzy * (345 / 485)
+      stack(
+        spacing: 3pt,
+        text(size: 7.5pt, weight: "bold", fill: akcent)[r = 485 m (0,739 km²)],
+        box(width: 44mm, height: 35mm, {
+          place(center + horizon, circle(radius: r-duzy, fill: rgb(139, 30, 30, 18), stroke: 1pt + akcent))
+          place(center + horizon, circle(radius: r-maly, fill: rgb(30, 58, 95, 25), stroke: (paint: granat, thickness: 0.9pt, dash: (3pt, 2pt))))
+          place(center + horizon, circle(radius: 1.2pt, fill: black))
+          place(center + horizon, dy: -2.8mm, text(size: 7.4pt, weight: "bold", fill: granat)[r = 345 m])
+          place(center + horizon, dy: 2.8mm, text(size: 6.7pt, fill: granat)[0,374 km²])
+        }),
+        text(size: 7pt, fill: akcent)[50 × 9,7 m = 2× większa powierzchnia],
+      )
+    }),
+  ),
+  podpis: [Źródła: zał. 19h (s. 2), zał. 15 (plik „zał. 14 – wyliczenia…”, s. 14 i 17), raport główny (s. 146). Dla wariantu skumulowanego krąg o promieniu 485 m wymaga przeliczenia wokół środka emisji kumulacji (krąg z 2017 r. wyznaczono dla dz. nr 214).],
+)
 
-Wnoszę o:
-+ uwzględnienie powyższych okoliczności w postępowaniu, w tym rozważenie odmowy wydania decyzji na podstawie art. 81 ust. 3 ustawy OOŚ;
-+ w razie dalszego prowadzenia postępowania – przed ogłoszeniem udziału społeczeństwa:
-  - wyjaśnienie wszystkich 23 zastrzeżeń Marszałka Województwa Łódzkiego,
-  - usunięcie sprzeczności między stanowiskami RDOŚ, PPIS i RZGW,
-  - ponowne wystąpienie do RDOŚ i RZGW o uzgodnienie warunków realizacji przedsięwzięcia w zakresie zmienionym uzupełnieniami.
+Dodatkowo w wariancie skumulowanym najwyższy emitor ma wysokość 9,7 m (emitor E169, zał. 19h), co wymaga wyznaczenia #z0 w promieniu 485 m zamiast 345 m przyjętych na s. 146 raportu, a w rozdz. 11.9 raportu głównego (s. 232) brak jest tabeli wyników kumulacji. Granica Obszaru Chronionego Krajobrazu Doliny Wolbórki przebiega w odległości ok. 20 m od terenu inwestycji (postanowienie RDOŚ, s. 10). Część wartości w tab. 43–44 raportu głównego (s. 190–192) różni się ponadto o 8–17% od wydruków zał. 19a (s. 2 i 4; m.in. amoniak średnioroczny 18,28 wobec 20,487 µg/m³, PM2,5 odpowiednio 2,913 wobec 3,271 µg/m³), a siarkowodór w zał. 19h (s. 3) osiąga na granicy 18,76 µg/m³ (93,8% #D1~=~20 µg/m³, częstość 0,00%). Dla wariantu skumulowanego bez nieudokumentowanej 65% redukcji preparatami biologicznymi (por. opinia Marszałka, pkt 11, s. 5) strefa przekroczenia 3% częstości dla stężenia zapachowego 1 ou/m³ sięga ok. 380 m na wschód (uzupełnienie z dnia 29 lipca 2026 r., wpływ 11 sierpnia 2026 r., drugie Ad. 4 lit. b, s. 12; przywołane też w postanowieniu RDOŚ, s. 8) – obejmując w całości teren „Osady Modrzewek” (95–212 m), nieujęty na liście zabudowy na s. 12 tego uzupełnienia.
 
-Szczegółowe uwagi oraz wniosek o przeprowadzenie rozprawy administracyjnej otwartej dla społeczeństwa (art. 36 ustawy OOŚ) złożę w terminie 30 dni od publikacji obwieszczenia z art. 33 ust. 1 ustawy OOŚ.
+Skoro sama chlewnia przy wyznaczonym powierzchniowo #z0~=~0,102 m generowała wyższe maksimum amoniaku (527,7 µg/m³) niż cała kumulacja przy #z0~=~0,50 m (434,7 µg/m³), obecny model nie pozwala na weryfikację dotrzymania wartości odniesienia. Kwestia wymaga przeliczenia przy ważonym powierzchniowo #z0 dla promienia 485 m, uzupełnienia rozdz. 11.9 oraz ponownej oceny RDOŚ – łącznie z uwagami Marszałka dotyczącymi warunku II.8 (65% redukcji emisji).
 
-== Wniosek o udostępnienie informacji
+== Hałas – wynik 50,1 dB, punkty kontrolne i „Osada Modrzewek”
 
-Na podstawie art. 8 ust. 1 ustawy OOŚ oraz ustawy z dnia 6 września 2001 r. o dostępie do informacji publicznej (t.j. Dz.U. 2022 poz. 902 ze zm.) wnoszę o udostępnienie informacji, czy Burmistrz Wolborza wydał postanowienie z art. 72 ust. 4 i 4a ustawy OOŚ o aktualności warunków realizacji przedsięwzięcia (co przedłuża z 6 do 10 lat termin z ust. 3) dla decyzji o środowiskowych uwarunkowaniach z 17.05.2018 r. (znak: RB.6220.6.19.2017.MJ) – chlewnia na dz. 214 w Modrzewku.
+Raport główny deklaruje brak przekroczeń dopuszczalnych poziomów hałasu (s. 232), jednak własne wydruki modelu inwestora (zał. 18a i 18c) na wysokości 4 m w punkcie kontrolnym oznaczonym jako Lp. 1 (`X = 588,5 m, Y = 431,0 m`) w porze dnia wykazują 50,1 dB przy dopuszczalnym poziomie 50,0 dB (#prawo[rozporządzenie MŚ z dnia 14 czerwca 2007 r., t.j. Dz.U. 2014 poz. 112]\; na wysokości 1,5 m wynik wynosi 44,3 dB). Na mapach w zał. 18a i 18c (wys. 4 m) etykiety punktów 1 i 6 (`49,3 dB`) nakładają się nieczytelnie jako „61” i „49.31” przy północno-wschodnim narożniku dz. nr 216/3 (ok. 1 m od narożnika ekranów nr 1 i 2), a żaden dokument w aktach nie podaje opisu położenia punktów kontrolnych ani układu współrzędnych (*załącznik nr 4*, s. 1).
 
-Informację proszę przekazać na mój adres do doręczeń elektronicznych: *#ade-text*.
+Niezależnie od tego w piśmie z dnia 25 września 2026 r. (wpływ 1 października 2026 r., Ad. 3, s. 3) inwestor przyznał, że wniosek o budowę kurników złożył już po wydaniu decyzji o warunkach zabudowy dla planowanego osiedla „Osada Modrzewek”. Mimo to na samych działkach osiedla (nr 01–10) nie umieszczono żadnego punktu kontrolnego: najbliższe punkty po stronie północnej (Lp. 25 i 26; 44,3 i 43,7 dB) leżą po drugiej stronie drogi nr 287, ok. 9–16 m na północ od dz. nr 219/1 (ponad 240 m od terenu inwestycji), a punkty Lp. 20–21 (44,2–44,4 dB) znajdują się ok. 160 m dalej na wschód.
 
-#v(16pt)
+Na planie zagospodarowania opublikowanym przez pracownię AWWA (*załącznik nr 3*) jako objęte decyzją o warunkach zabudowy jednorodzinnej oznaczono 10 działek (Etap I: nr 01–07 oraz Etap II: nr 08–10, przy czym opis tekstowy na tej samej stronie wymienia 7 działek pod budownictwo jednorodzinne, a w drugiej części przewiduje agroturystykę i obiekty dla seniorów). Najbliżej fermy leżą działki ewid. nr 220/1 (104,3 m), 220/2 (99,9 m) i 220/3 (95,3 m) – dwie ostatnie sam raport wymienia w wykazie działek w zasięgu 100 m (s. 14; położenie i odległości wszystkich działek zawiera *załącznik nr 2*).
+
+Co istotne, na oryginalnej mapie akustycznej z zał. 18c (wys. 4 m, pora dnia) czerwona izofona 50 dB wchodzi wprost na widoczny już na podkładzie ewidencyjnym pas działek „Osady Modrzewek”. Z odczytu oryginalnej siatki obliczeniowej zał. 18c (*załącznik nr 4*, s. 2) wynika, że wartości powyżej 50,0 dB na wys. 4 m w dzień obejmują nie tylko działki Etapu II (`220/1`: do 52,5 dB; `220/2` i `220/3`: do 53,0 dB; `222/1–222/3`: 50,7–51,2 dB), lecz także działkę nr 07 z Etapu I (`219/8`: do 51,1 dB). Na wys. 1,5 m w dzień wartości na tych działkach nie przekraczają 49,4 dB, a w porze nocnej na wys. 4 m (zał. 18d) sięgają 37,3 dB. W braku MPZP klasyfikacja akustyczna opiera się wprawdzie na faktycznym zagospodarowaniu terenu (#prawo[art. 115 POŚ]), jednak wobec wydanych wcześniej decyzji o warunkach zabudowy (których zakres i daty Urząd może zweryfikować we własnych rejestrach) pozostawienie terenu osiedla bez punktów kontrolnych czyni ocenę akustyczną niepełną.
+
+Do czasu jednoznacznego wskazania położenia punktu Lp. 1, wyjaśnienia wyniku 50,1 dB na wys. 4 m oraz uzupełnienia analizy o punkty kontrolne na granicy „Osady Modrzewek” od strony fermy ocena oddziaływania akustycznego wymaga uzupełnienia.
+
+== Próg zakładu o zwiększonym ryzyku (50 Mg LPG) i woda przeciwpożarowa
+
+Zaliczenie instalacji do zakładu o zwiększonym ryzyku poważnej awarii przemysłowej (próg 50 Mg gazu płynnego – #prawo[tabela 2 poz. 18 załącznika do rozporządzenia MR z dnia 29 stycznia 2016 r., Dz.U. 2016 poz. 138]) nie zależy od deklaracji inwestora co do sposobu tankowania, lecz od maksymalnej ilości substancji mogącej znaleźć się w zbiornikach w dowolnym czasie (#prawo[art. 248 ust. 2 POŚ] oraz #prawo[objaśnienie 3.2] ww. rozporządzenia).
+
+Dla 19 zbiorników LPG po 6 700 l (łącznie 127 300 l) wykazano w raporcie masę 48,654 Mg (s. 55 i 127) wyłącznie przy deklaratywnym założeniu napełniania do 70%. W uzupełnieniu (wpływ 27 lipca 2026 r., w nagłówku omyłkowo data 15 lipca 2025 r., Ad. 3, s. 2) wskazano wprost: _„Gaz będzie napełniany na podstawie wskazań przepływomierza zamontowanego na pojeździe dostawczym. Inwestor będzie tankował do 70% objętości lub mniej.”_ Brak więc jakiegokolwiek technicznego ogranicznika na zbiornikach. Próg 50 Mg zostaje przekroczony już przy 71,9% napełnienia, a prawnie dopuszczalne napełnienie wynosi 85% (#prawo[§ 44 rozporządzenia MRiT z dnia 17 grudnia 2021 r., Dz.U. 2022 poz. 68]), co daje 59,08 Mg dla przyjętej w raporcie gęstości (0,546 kg/dm³) i ok. 55 Mg nawet dla czystego propanu (ok. 0,508 kg/dm³). Dodatkowo w postanowieniu RZGW z dnia 17 lipca 2026 r. (s. 5) nadal figuruje 20 zbiorników, co daje 51,2 Mg (> 50 Mg) nawet przy 70% napełnienia.
+
+// ─── Wykres 2: LPG vs 50 Mg ZZR oraz woda ppoż. ───
+#ramka-wykresu(
+  [Rys. 2. Masa gazu płynnego względem progu ZZR (50 Mg) oraz wydajność studni wobec wymogów wody ppoż.],
+  grid(
+    columns: (57%, 1fr),
+    column-gutter: 16pt,
+    align: top,
+    // Lewy: LPG (skala 0..78 Mg)
+    {
+      let skala = 100% / 78
+      let wiersz(et, val, txt, kol, wewnatrz: false) = grid(
+        columns: (100%,), row-gutter: 1.5pt,
+        text(size: 7.7pt)[#et],
+        box(width: 100%, height: 10.5pt, {
+          place(left + horizon, rect(width: 100%, height: 8.5pt, fill: luma(236)))
+          place(left + horizon, rect(width: val * skala, height: 8.5pt, fill: kol))
+          place(left + top, dx: 50 * skala, line(length: 10.5pt, angle: 90deg, stroke: (paint: black, thickness: 0.75pt, dash: (2pt, 1.5pt))))
+          if wewnatrz {
+            place(left + horizon, dx: val * skala - 33pt, text(size: 7.2pt, weight: "bold", fill: white)[#txt])
+          } else {
+            place(left + horizon, dx: val * skala + 3.5pt, text(size: 7.4pt, weight: "bold", fill: kol)[#txt])
+          }
+        }),
+      )
+      stack(
+        spacing: 4.5pt,
+        wiersz([19 zb. × 70% – deklaracja w raporcie], 48.65, [48,65 Mg], luma(95), wewnatrz: true),
+        wiersz([20 zb. × 70% – zapis w post. RZGW (s. 5)], 51.2, [51,2 Mg], akcent),
+        wiersz([19 zb. × 85% – czysty propan (ok. 0,508 kg/dm³)], 55.0, [ok. 55 Mg], akcent),
+        wiersz([19 zb. × 85% – gęstość z raportu (0,546 kg/dm³)], 59.08, [59,08 Mg], akcent),
+        align(right, text(size: 7.2pt, fill: szary)[linia przerywana: próg ZZR = 50,0 Mg (71,9% dla 19 zb.)]),
+      )
+    },
+    // Prawy: Woda ppoż. (skala 0..21 dm³/s)
+    {
+      let skala = 100% / 21
+      let wiersz(et, val, txt, kol) = grid(
+        columns: (100%,), row-gutter: 1.5pt,
+        text(size: 7.7pt)[#et],
+        box(width: 100%, height: 10.5pt, {
+          place(left + horizon, rect(width: 100%, height: 8.5pt, fill: luma(236)))
+          place(left + horizon, rect(width: val * skala, height: 8.5pt, fill: kol))
+          place(left + horizon, dx: val * skala + 3.5pt, text(size: 7.4pt, weight: "bold", fill: kol)[#txt])
+        }),
+      )
+      stack(
+        spacing: 6.5pt,
+        wiersz([Studnia (9 m³/h)], 2.5, [2,5 dm³/s], akcent),
+        wiersz([Zbiorniki LPG (§ 6 ust. 5, tab. 3)], 10.0, [10 dm³/s], granat),
+        wiersz([Kurnik 3 920 m² (§ 6 ust. 9 pkt 2)], 15.0, [15 dm³/s], granat),
+        text(size: 7.2pt, fill: szary)[Wymogi wg Dz.U. 2009 nr 124 poz. 1030; w aktach brak zbiornika z § 6 ust. 10 pkt 2.],
+      )
+    },
+  ),
+)
+
+W kontekście ryzyka awarii wymaga też uwagi kwestia wody przeciwpożarowej (właściwość PSP / etapu projektu budowlanego): raport (s. 6) wskazuje projektowaną studnię (9 m³/h, tj. 2,5 dm³/s) także jako źródło wody do celów przeciwpożarowych oraz powołuje się na nieprzedłożony w udostępnionych aktach „operat przeciwpożarowy”. Tymczasem wymagana wydajność wynosi 10 dm³/s dla zbiorników z gazami palnymi (#prawo[§ 6 ust. 5 i tabela nr 3 rozporządzenia MSWiA z dnia 24 lipca 2009 r., Dz.U. 2009 nr 124 poz. 1030]) oraz 15 dm³/s dla budynków gospodarki rolnej o strefie pożarowej powyżej 2 000 m² (#prawo[§ 6 ust. 9 pkt 2]\; każdy kurnik ma 3 920 m²), a raport nie przewiduje zbiornika uzupełniającego z #prawo[§ 6 ust. 10 pkt 2].
+
+Brak technicznego ograniczenia napełnienia zbiorników poniżej 71,9% podważa przyjętą kwalifikację zakładu z punktu widzenia przepisów o poważnych awariach, a zaopatrzenie w wodę przeciwpożarową wymaga weryfikacji (z ewentualnym udziałem właściwego organu PSP).
+
+= Kwestie z zakresu właściwości RZGW w Warszawie
+
+== Forma stanowiska po uzupełnieniach, studnia i zły stan JCWP
+
+Po wydaniu przez RZGW postanowienia uzgadniającego z dnia 17 lipca 2026 r. (W.RZŚ.4900.213.2025.KZ.4) inwestor złożył trzy uzupełnienia raportu: pismo z omyłkową datą 15 lipca 2025 r. (wpływ 27 lipca 2026 r., RPW/9108/2026-1N), pismo z dnia 29 lipca 2026 r. wraz z tekstem jednolitym raportu (wpływ 11 sierpnia 2026 r., RPW/9696/2026-1P) oraz pismo z dnia 25 września 2026 r. (wpływ 1 października 2026 r., RPW/12452/2026-1P). Mimo przekazania materiałów przez Burmistrza w dniach 21 września (ZOS.6220.10.46.2025.MJ) i 5 października 2026 r. (ZOS.6220.10.52.2025.MJ), RZGW ograniczyło się do jednozdaniowego pisma z dnia 16 października 2026 r. (W.RZŚ.4900.213.2025.KZ.6) zamiast wydania nowego postanowienia (#prawo[art. 77 ust. 3 ustawy OOŚ]), choć w tym samym postępowaniu RDOŚ wydał drugie postanowienie (29 października 2026 r., s. 1 i 6). W postanowieniu RZGW z dnia 17 lipca 2026 r. pozostały tym samym nieaktualne lub wewnętrznie sprzeczne zapisy: 20 zbiorników LPG (s. 5), sześć zbiorników na ścieki bytowe w pkt I.15 i na s. 5 wobec dwóch zbiorników w uzasadnieniu na s. 7, a także agregat o mocy do 100 kW (s. 5) wobec 60 kVA / 48 kW w postanowieniu RDOŚ (pkt II.26).
+
+// ─── Wykres 3: Oś czasu postępowania ───
+#ramka-wykresu(
+  [Rys. 3. Chronologia kluczowych stanowisk organów i uzupełnień raportu (lipiec–listopad 2026 r.)],
+  {
+    let etapy = (
+      ("17.07", [Postanowienie RZGW], [20 LPG, 6/2 zb. ścieków], granat),
+      ("27.07 / 11.08 / 01.10", [3 uzupełnienia raportu], [tekst jednolity, zał. 17a, 13], luma(75)),
+      ("16.10", [Pismo RZGW], [1 zdanie, brak post.], akcent),
+      ("29.10", [II post. RDOŚ], [„4 budynki”, ekrany], akcent),
+      ("06.11", [Opinia PPIS], [zakaz skł. w halach], granat),
+      ("26.11", [Opinia Marszałka], [23 kwestie (IPPC)], akcent),
+    )
+    set par(justify: false, leading: 0.42em)
+    grid(
+      columns: (1fr,) * 6,
+      column-gutter: 0pt,
+      ..etapy.enumerate().map(((i, (data, tyt, pod, kol))) => align(center, {
+        text(size: 7.3pt, weight: "bold", fill: kol)[#data]
+        v(3pt)
+        box(width: 100%, height: 7pt, {
+          if i > 0 { place(left + horizon, line(length: 50%, stroke: 0.7pt + luma(160))) }
+          if i < 5 { place(right + horizon, line(length: 50%, stroke: 0.7pt + luma(160))) }
+          place(center + horizon, circle(radius: 2.7pt, fill: kol, stroke: 0.6pt + white))
+        })
+        v(3pt)
+        pad(x: 2pt, {
+          text(size: 7.5pt, weight: "bold")[#tyt]
+          v(1.5pt)
+          text(size: 6.9pt, fill: szary)[#pod]
+        })
+      }))
+    )
+  },
+  podpis: [Daty wpływu do Urzędu (opinia Marszałka z 25.11.2026 r. wpłynęła 26.11.2026 r. – już po wszystkich stanowiskach RDOŚ, RZGW i PPIS).],
+)
+
+Ponownej weryfikacji organu wodnego wymagają ponadto dwie kwestie merytoryczne:
+- *Zdolność poboru studni:* projekt robót geologicznych (zał. 17a, s. 11–12 projektu / s. 15–16 pliku zbiorczego) wyznacza wydajność dopuszczalną studni na 24,0 m³/h przy deklarowanym poborze 9,0 m³/h (pkt I.12 RZGW), podczas gdy #prawo[§ 3 ust. 1 pkt 73 rozporządzenia RM z dnia 10 września 2019 r. (Dz.U. 2019 poz. 1839)] odnosi próg 10 m³/h do „zdolności poboru” urządzenia. Dodatkowo w kontekście rozważań RDOŚ co do #prawo[§ 3 ust. 1 pkt 73 i 74] (postanowienie z 29 października 2026 r., s. 5) przywołana z zał. 17a (s. 5) odległość „ponad 1,1 km” dotyczy wprost wyłącznie archiwalnych otworów z bazy Państwowej Służby Hydrogeologicznej (CBDH) i nie przesądza o braku innych ujęć w promieniu 500 m.
+- *Zły stan JCWP Moszczanka Właściwa:* teren inwestycji leży w zlewni jednolitej części wód powierzchniowych (JCWP) RW200010254649, której stan ogólny samo RZGW określa w postanowieniu jako zły, a osiągnięcie celów środowiskowych jako zagrożone; wśród wskaźników decydujących o stanie ekologicznym wymienia azot ogólny i amonowy, a wśród presji – nawożenie i depozycję (s. 5; tak samo raport, s. 29 i 140). W tej zlewni planuje się roczną emisję amoniaku 37,7 Mg/rok z kurników (raport, tab. 46, s. 193), a łącznie z chlewnią 50,5 Mg/rok (zał. 19h). RZGW stwierdziło wprawdzie, że inwestycja nie wpłynie negatywnie na cele środowiskowe (s. 8), lecz uczyniło to ogólnie, bez odniesienia się do emisji amoniaku i jego depozycji w zlewni. Tymczasem ewentualne zagrożenie tych celów wymagałoby spełnienia przesłanek z #prawo[art. 68 pkt 1, 3 i 4 Prawa wodnego], w tym nadrzędnego interesu publicznego, w zw. z #prawo[art. 81 ust. 3 ustawy OOŚ].
+
+== Gospodarka pomiotem (6 594–8 007 Mg/rok) i braki umowy (zał. 13)
+
+Ilość pomiotu podaje sam raport (s. 141–142). RZGW zakazało nawożenia nim pól (pkt I.22) i odnotowało, że „mimo wezwań” inwestor nie przedstawił zapewnień innych odbiorców, bo „nie ma chętnych” (s. 8). Jedynym dokumentem mającym potwierdzać zagospodarowanie całości pomiotu pozostaje „Umowa zbycia nawozu naturalnego” z dnia 25 listopada 2025 r. (zał. 13, wpisana odręcznie ilość 9 000 Mg/rok, określana przez inwestora jako przedwstępna w uzupełnieniu z dnia 29 lipca 2026 r., wpływ 11 sierpnia 2026 r., Ad. 7), w której nie wypełniono okresu obowiązywania, rodzaju nawozu (puste pole przed „w ilości”), zawartości azotu („–”) ani formy rozliczenia (pkt 4), a sam wzór ma podwójną numerację pkt 3). Ponadto PPIS w uzasadnieniu opinii z dnia 6 listopada 2026 r. (ON-ZNS.90281.23.2026, s. 7) wykluczył magazynowanie obornika w kurnikach (wbrew pkt II.17 RDOŚ i pkt I.23 RZGW), z czego inwestor odmówił rezygnacji w piśmie z dnia 25 września 2026 r. (wpływ 1 października 2026 r., Ad. 1, s. 2).
+
+Przedłożona umowa nie potwierdza wiążąco odbioru pomiotu, a zmiany akt po 17 lipca 2026 r. (w tym wpływ opinii Marszałka) uzasadniają uzyskanie nowego postanowienia RZGW obejmującego ocenę zdolności poboru studni i wpływu na cele środowiskowe JCWP.
+
+= Status chlewni na dz. nr 214 i obiektów na dz. nr 130 (weryfikacja w rejestrach Urzędu)
+
+Analiza skumulowana w raporcie opiera się na założeniu, że sąsiednia chlewnia inwestora na dz. nr 214 (decyzja środowiskowa z dnia 17 maja 2018 r., znak: RB.6220.6.19.2017.MJ) jest „w trakcie realizacji” (raport, s. 198). Tymczasem w uzupełnieniu z dnia 29 lipca 2026 r. (wpływ 11 sierpnia 2026 r., Ad. 8, s. 4) sam inwestor oświadczył, że „w najbliższym czasie […] nie widzi perspektyw do postawienia budynków” chlewni i dopiero wystąpił o warunki zabudowy. Potwierdzają to dane z publicznego rejestru RWDZ GUNB (*załącznik nr 1*): wniosek o pozwolenie na budowę (GBR.6740.810.2019.JA z dnia 30 sierpnia 2019 r.) pozostawiono bez rozpatrzenia, a pozwolenie na budowę dla tej działki w rejestrze nie figuruje.
+
+Kwestia aktualności decyzji środowiskowej z 2018 r. (upływ 6-letniego terminu z #prawo[art. 72 ust. 3 ustawy OOŚ], liczonego od daty jej ostateczności – której na skanie w aktach brak – wobec braku informacji o postanowieniu z #prawo[art. 72 ust. 4–4a]) oraz dat wydania decyzji WZ dla „Osady Modrzewek” wymaga weryfikacji w rejestrach własnych Urzędu i wiążącego ujednolicenia założeń: w razie odstąpienia od realizacji chlewni zachodni pas zieleni wymaga wpisania wprost do sentencji decyzji (zamiast uzasadnienia RDOŚ, s. 9), natomiast przy pozostawieniu chlewni w kumulacji niezbędne jest rzetelne przeliczenie emisji (#z0 dla promienia 485 m) oraz wyjaśnienie pominiętego chowu na dz. nr 130 (na co zwrócił uwagę Marszałek w pkt 11 i 18 opinii).
+
+#heading(numbering: none)[Zestawienie rozbieżności w materiale dowodowym]
+
+#[
+#set text(size: 8.2pt)
+#set par(justify: false, leading: 0.46em)
+#table(
+  columns: (6.5%, 35.5%, 34%, 24%),
+  inset: (x: 4.5pt, y: 3.1pt),
+  stroke: 0.4pt + luma(165),
+  fill: (x, y) => if y == 0 { luma(240) } else { white },
+  table.header([*Pkt*], [*Rozbieżność / brak w aktach*], [*Dokumenty źródłowe*], [*Zakres właściwości*]),
+  [*I.1*], [„4” zamiast 6 budynków; wentylatory w nocy; 2 odcinki ekranów (125 m) vs 3 w modelu (152 m); studnia 9 vs 24 m³/h; pas zachodni bez warunku w sentencji], [post. RDOŚ (pkt I.1, II.28, II.30, III.1, III.7, III.8, s. 9); raport s. 210; zał. 18a/18c; zał. 4], [RDOŚ w Łodzi (sprostowanie / ponowne uzgodnienie)],
+  [*I.2*], [#z0~=~0,50 m (r = 345 m) vs 0,102 m (r = 485 m); brak ważenia z pkt 2.3 (wzór 2.20); 527,7 > 434,7 µg/m³ NH#sub[3] (sprzed korekty +39%); B(a)P S#sub[mm] > #D1\; brak tab. w rozdz. 11.9], [raport s. 146, 188–192, 232; zał. 19a, 19h; zał. 15 („zał. 14”, s. 14, 17 i „uzup.” Ad. 9c)], [Inwestor → RDOŚ w Łodzi (z opinią Marszałka)],
+  [*I.3*], [Lp. 1: 50,1 > 50,0 dB (4 m, dzień); nieczytelne „49.31”; 0 pkt kontrolnych na „Osadzie Modrzewek”; izofona 50 dB na dz. 07–10 (219/8, 220/1–3)], [zał. 18a, 18c, 18d; pismo z 25.09.2026 (Ad. 3); zał. 2, zał. 3, zał. 4], [Inwestor → RDOŚ; rejestry WZ Urzędu],
+  [*I.4*], [LPG: deklaracja 70% bez blokady technicznej (próg ZZR 50 Mg przy 71,9%; przy 85%: 55–59 Mg; 20 zb. u RZGW: 51,2 Mg); woda ppoż. 2,5 vs 10–15 dm³/s], [raport s. 6, 55, 127; uzup. wpływ 27.07.2026 (Ad. 3); post. RZGW s. 5], [Inwestor → RDOŚ; ew. organ PSP (woda ppoż.)],
+  [*II.1*], [1-zdaniowe pismo RZGW zamiast postanowienia; nieaktualne dane z 17.07 (20 LPG, 6/2 zb., 100 kW); studnia 24 m³/h (pkt 73/74); zły stan JCWP Moszczanka], [post. RZGW (17.07) i pismo (16.10); zał. 17a; raport s. 29, 140, 193; zał. 19h], [RZGW w Warszawie (nowe postanowienie)],
+  [*II.2*], [Umowa na 9 000 Mg/rok (zał. 13) bez okresu, rodzaju nawozu, azotu i rozliczenia; zakaz składowania w halach w uzasadnieniu PPIS (s. 7)], [zał. 13; opinia PPIS (s. 7); post. RZGW (pkt I.22–23, s. 8); post. RDOŚ (pkt II.17)], [Inwestor → RZGW w Warszawie / RDOŚ],
+  [*III*], [Chlewnia dz. 214: brak pozwolenia w RWDZ (wniosek bez rozpatrzenia), oświadczenie inwestora (Ad. 8); termin art. 72 ust. 3 OOŚ; pominięta dz. 130], [zał. 1 (RWDZ GUNB); DŚU 2018; uzup. wpływ 11.08.2026 (Ad. 8); opinia Marszałka (pkt 11, 18)], [Rejestry Urzędu → Inwestor / RDOŚ],
+)
+]
+
+#heading(numbering: none)[Podsumowanie]
+
+Wnoszę o włączenie niniejszego pisma wraz z załącznikami do akt sprawy ZOS.6220.10.2025.MJ (#prawo[art. 75 § 1 i art. 77 § 1 KPA]) oraz o rozważenie – przed publikacją obwieszczenia z #prawo[art. 33 ust. 1 ustawy OOŚ] – wyjaśnienia wskazanych wyżej rozbieżności z udziałem inwestora, sprostowania omyłki w postanowieniu RDOŚ z dnia 29 października 2026 r. oraz ponownego wystąpienia o uzgodnienie do RDOŚ w Łodzi i RZGW w Warszawie (w tym z uwzględnieniem opinii Marszałka z dnia 25 listopada 2026 r.).
+
+Ponieważ moja nieruchomość leży poza wyznaczonym w sprawie buforem 100 m, formalne uwagi merytoryczne (wymagające odniesienia w uzasadnieniu decyzji zgodnie z #prawo[art. 37 ustawy OOŚ]) oraz wniosek o przeprowadzenie rozprawy administracyjnej otwartej dla społeczeństwa (#prawo[art. 36 ustawy OOŚ]) złożę w ustawowym 30-dniowym terminie po publikacji obwieszczenia z #prawo[art. 33 ust. 1 ustawy OOŚ].
+
+#v(8pt)
+#block(breakable: false)[
+  *Załączniki:* \
+  1. Wyciąg z publicznego Rejestru Wniosków, Decyzji i Zgłoszeń GUNB dla wniosku GBR.6740.810.2019.JA (dz. nr 214, obręb 0023 Modrzewek).
+  2. Mapa sytuacyjna terenu przedsięwzięcia i działek osiedla „Osada Modrzewek” z tabelą odległości.
+  3. Plan osiedla „Osada Modrzewek” – wydruk ze strony studioawwa.com (całość planu oraz powiększenie Etapu I i II).
+  4. Analiza mapy akustycznej (zał. 18c, wys. 4 m, pora dnia): wycinek oryginału, zestawienie ekranów oraz poglądowe nałożenie izofony 50 dB na granice działek „Osady Modrzewek”.
+]
+
+#v(14pt)
 
 #align(right)[
   #block(breakable: false, width: 6.5cm)[
     #set par(justify: false)
     Z poważaniem
     #v(26pt)
-    #line(length: 100%, stroke: (dash: "dotted", thickness: 0.6pt, paint: muted))
-    #v(-5pt)
-    #align(center)[#text(size: 9pt, fill: muted)[Paweł Sierszeń]]
+    #line(length: 100%, stroke: (dash: "dotted", thickness: 0.5pt, paint: luma(100)))
+    #v(-4pt)
+    #align(center)[#text(size: 10pt)[Paweł Sierszeń]]
   ]
 ]

@@ -171,7 +171,7 @@ Wnioskodawcą jest właściciel sąsiedniego gospodarstwa (dz.~214 i 130).
     #text(fill: rgb("#15803d"), weight: "bold")[zielona 3% (próg normy)],
     #text(fill: rgb("#a16207"), weight: "bold")[żółta 5%],
     #text(fill: rgb("#dc2626"), weight: "bold")[czerwona 19%].
-    #text(fill: rgb("#1e40af"), weight: "bold")[Niebieskie działki] – strony postępowania (100 m), #text(fill: rgb("#7e22ce"), weight: "bold")[fioletowe] – Osada Modrzewek. Podkład: Geoportal.
+    #text(fill: rgb("#1e40af"), weight: "bold")[Niebieskie działki] – strony postępowania (100 m), #text(fill: rgb("#7e22ce"), weight: "bold")[fioletowe] – Osada Modrzewek (dz. 220/2–4 też są w buforze). Podkład: Geoportal.
   ],
 )
 

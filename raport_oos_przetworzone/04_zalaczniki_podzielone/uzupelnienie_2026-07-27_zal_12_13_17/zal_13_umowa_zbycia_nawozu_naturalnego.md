@@ -2,7 +2,7 @@
 
 Źródło: `UZUPEŁNIENIE -27.07.2026/ZAŁ 12 ZAŁ 13 ZAŁ 17.pdf` (strony 3–4)
 
-> **Uwaga po weryfikacji wzrokowej oryginału (10.12.2026):** Na skanie odręcznie wpisano datę **`25.11.2025`** oraz w pkt 1 ilość **`9000 Mg/rok`** (OCR nie rozpoznał pisma ręcznego). Dane stron i podpisy zostały zanonimizowane (RODO). Niewypełnione na oryginale pozostają: okres obowiązywania (`od ... do ...`), rodzaj nawozu, zawartość azotu (`-`) oraz forma rozliczenia (pkt 4).
+> **Uwaga po weryfikacji wzrokowej oryginału (10.12.2026 / 20.12.2026):** Na skanie w prawym górnym rogu i w pierwszym wersie odręcznie wpisano datę **`25.11.2025`** (miejscowość: `Opoczno`) oraz w pkt 1 ilość **`9000 Mg/rok`** (OCR błędnie odczytał datę jako `23 11. 2`). Dane stron i podpisy zostały zanonimizowane (RODO). Niewypełnione na oryginale pozostają: okres obowiązywania (`od ... do ...`), puste pole przed „w ilości” (rodzaj nawozu), zawartość azotu (`-`) oraz forma rozliczenia (pkt 4). Ponadto druk zawiera podwójną numerację punktu `3)`.
 
 
 ---

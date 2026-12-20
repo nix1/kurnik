@@ -13,7 +13,7 @@
   - *Zamierzenie:* *„Budowa dwóch budynków inwentarskich, dwa zewnętrzne zbiorniki na gnojowicę, bateria 4 silosów zbożowych, zbiornik na ścieki”* (kubatura **`7 950 m³`**, kat. II, proj. Ewa Katarasińska).
   - *Przebieg:* wezwanie do uzupełnienia braków formalnych (art. 64 § 2 KPA) z dnia **`12.09.2019 r.`**, braków **nie uzupełniono** → status: **„Bez rozpatrzenia”** (`Wniosek bez rozpoznania: Tak`, brak decyzji).
 - W pełnym rejestrze wydanych pozwoleń na budowę (`wynik_lodzkie.csv`, 2016–10.12.2026) **nie istnieje ani jedna pozytywna decyzja na budowę chlewni na dz. 214**!
-- **Skutek prawny:** oficjalny dowód obalający twierdzenie z raportu OOŚ, że chlewnia *„jest w trakcie realizacji”*, oraz potwierdzający, że decyzja środowiskowa z `17.05.2018 r.` (`RB.6220.6.19.2017.MJ`) najprawdopodobniej **wygasła w czerwcu 2024 r.** (art. 72 ust. 3 ustawy OOŚ — 6 lat ważności), chyba że inwestor uzyskał odrębne postanowienie o jej przedłużeniu do 10 lat (art. 72 ust. 4 OOŚ — do weryfikacji w UM Wolbórz).
+- **Skutek prawny:** oficjalny dowód obalający twierdzenie z raportu OOŚ, że chlewnia *„jest w trakcie realizacji”*, oraz wskazujący na upływ 6-letniego terminu na złożenie wniosku o pozwolenie na budowę od uostatecznienia decyzji środowiskowej z `17.05.2018 r.` (`RB.6220.6.19.2017.MJ`, art. 72 ust. 3 ustawy OOŚ), chyba że inwestor uzyskał odrębne postanowienie o jego przedłużeniu do 10 lat (art. 72 ust. 4–4a OOŚ — do weryfikacji w UM Wolbórz).
 
 ### B. Drugi kurnik w samym Modrzewku (dz. `191/9`, `198/3`) — pominięty w raporcie OOŚ!
 - **Decyzja nr `451/2023`** z dnia **22.09.2023 r.** (znak wniosku: `GBR.6740.379.2023.JA`, wpływ `04.07.2023 r.`, kubatura `1 489 m³`, inwestor wg live RWDZ: **Agnieszka Kula**):
@@ -24,14 +24,14 @@
 ### C. Istniejąca ferma brojlerów w Stanisławowie (dz. `210, 211, 212, 213`) — oficjalny numer decyzji!
 - **Decyzja nr `479/2020`** z dnia **01.07.2020 r.** (znak wniosku: `GBR.6740.348.2020.JA`, wpływ `24.04.2020 r.`, kubatura **`13 940 m³`**):
   > *„brojler kurzy i budynek sterowni oraz budynek do tuczu wraz z niezbędną infrastrukturą techniczną”*
-- **Lokalizacja:** obręb `0028 Stanisławów` (gm. Wolbórz), dz. **`210, 211, 212, 213`** (~500 m od planowanej fermy w Modrzewku).
+- **Lokalizacja:** obręb `0028 Stanisławów` (gm. Wolbórz), dz. **`210, 211, 212, 213`** (ok. 1,9 km od planowanej fermy w Modrzewku).
 - **Skutek prawny:** twardy, urzędowy dowód na istnienie dużej fermy brojlerów w bezpośrednim sąsiedztwie, całkowicie pominiętej w raporcie OOŚ przy analizie skumulowanego oddziaływania odorów, amoniaku, hałasu i ruchu ciężkiego.
 
 ### D. Nowy dom jednorodzinny na dz. `213/5` (kwiecień 2024 r.) — tuż obok bufora 100 m!
 - **Decyzja nr `173/2024`** z dnia **10.04.2024 r.** (znak wniosku: `GBR.6740.135.2024.JA`, kubatura `555 m³`, inwestorzy wg live RWDZ: Katarzyna i Sławomir Misiak):
   > *„Budowa budynku mieszkalnego wraz z instalacjami i urządzeniami technicznymi”* na dz. **`213/5`** (obr. `0023 Modrzewek`).
 - Obok stoi też dom na dz. **`213/2`** (decyzja `763/2017` z `03.11.2017 r.`, `754 m³`).
-- **Skutek prawny:** potwierdza dynamiczny rozwój **zabudowy mieszkaniowej jednorodzinnej** w bezpośrednim sąsiedztwie działek `215` i `216/2` — obok pominiętej Osady Modrzewek (`219/1–8`, `220/1`) i dz. `116/3–4`.
+- **Skutek prawny:** potwierdza dynamiczny rozwój **zabudowy mieszkaniowej jednorodzinnej** w bezpośrednim sąsiedztwie działek `215` i `216/2` — obok pominiętej Osady Modrzewek (`219/2–8` + `221/2–8`, `220/1–4` + `222/1–3`, `222/5`) i dz. `116/3–4`.
 
 ### E. Sam inwestor (Tomasz Pietras) uzyskał pozwolenie na budowę domu na sąsiedniej dz. `130`!
 - **Decyzja nr `362/2025`** z dnia **10.07.2025 r.** (znak wniosku: `GBR.6740.377.2025.JA`, kubatura **`1 344 m³`**):
