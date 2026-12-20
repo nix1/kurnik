@@ -53,6 +53,25 @@ Karta katalogowa wentylatora ściennego **Big Dutchman `BD-VC130-3-1,50HP`** (`z
 1. W kartach z Załącznika nr 10 brak widma akustycznego (poziomów mocy w pasmach oktawowych `63 Hz – 8 kHz`). Tymczasem wentylatory osiowe o dużych średnicach (`0,82 m` i `1,30 m`) emitują silny hałas niskoczęstotliwościowy (w tym tonalny od częstotliwości przejścia łopatek), dla którego **5-metrowe ekrany akustyczne mają znacznie niższą skuteczność tłumienia dyfrakcyjnego** niż dla uśrednionego widma `500 Hz` przyjmowanego domyślnie w modelu LEQ.
 2. Dla rzekomych „kierownic pionowych” na wentylatorach szczytowych (które miały stanowić jedyną różnicę między wariantem inwestorskim a „alternatywnym”) nie załączono żadnej karty katalogowej — nie wykazano ani straty ciśnienia statycznego (obniżającej prędkość wyrzutu `9,46 m/s` przyjętą w `zal_3a`), ani wpływu kierownicy na wzrost hałasu aerodynamicznego.
 
+### 3.4. Bilans rzeczywistych mocy akustycznych całej fermy (analiza pod Fazę 2)
+
+Zestawienie wartości przyjętych w `zał. 18` z wartościami katalogowymi (`zał. 10`) i standardami polskich operatów (ITB 338 / IOŚ / dyrektywa 2000/14/WE):
+
+| Źródło hałasu | Model inwestora (`zał. 18`) | Prawidłowe `LwA` | Uwagi krytyczne |
+| :--- | :---: | :---: | :--- |
+| **84 wentylatory dachowe `BD 820`** (wys. `6,9 m`) | `73,0 dB` (razem `92,2 dB`) | **`84,0 dB(A)`** (razem **`103,2 dB`**) | Na s. 202 autor bezpodstawnie odjął izolacyjność dachu (`30 dB`) od otwartych kominów `Ø 0,82 m`; karta `zał. 10` mierzy `84 dB(A)` już dla kompletnego komina bez tłumika. |
+| **24 wentylatory szczytowe `BD-VC130`** (wys. `2,5 m`) | Dzień `89,0 dB` (`102,8 dB`); noc `0,0 dB` | Dzień `89,0 dB(A)`; noc: brak bilansu cieplnego | Brak regulacji obrotów (`NC`); brak widma oktawowego i karty kierownicy pionowej. |
+| **Kompresor / dmuchawa paszowozu `1 550 Nm³/h`** (`110 pasz1`) | `85,0 dB` (1 pkt na zachodzie, 16 h) | **`100–105 dB(A)`** (równoważnie w 8 h dla 1–2 h pracy: **`96–99 dB(A)`**) | Standard w polskich operatach: `105 dB(A)` (ciężarówka na s. 209 ma `100 dB`); paszowozy firm zewnętrznych; 1 pkt z dala od silosów przy `dz. 216/3`. |
+| **Transport ciężarowy `R1`** | `100 dB` / auto; `81,8 dB` (2 auta/8 h) | `100 dB` jazda / `105 dB` ruszanie (ITB 338); dzień **`~88–92 dB`**, noc (1 h przy wywozie żywca) **`~95–100 dB`** | Ruch zaniżony 6–7×; brak ładowarki teleskopowej (`~100–104 dB`); brak zakazu nocnego transportu w RDOŚ. |
+| **Agregat `109 agr`** (`60 kVA / 48 kW`) | `92,0 dB` (24 h/d) | `92–96 dB` (`60 kVA`); realny `250–400 kVA`: **`97–102 dB(A)`** | Zbyt mała moc dla 108 wentylatorów; w modelu włączony na stałe także w nocy. |
+| **Hale `B1–B6`** | `L_wew = 81,9 dB`, `Ra = 30 dB` | `L_wew = 75–85 dB`, ale niższe `Ra` przez klapy wlotowe | Pominięto otwory wlotowe powietrza na ścianach bocznych. |
+
+- **Łączna moc akustyczna fermy w dzień (`LAeq D`, 8 h):** wzrost z **`103,6 dB(A)`** do **`~106,5 dB(A)`** (`+2,9 dB`, prawie 2× więcej energii). Same 84 kominy dachowe (`103,2 dB` na wys. `6,9 m` — **ponad 5-metrowym ekranem!**) stają się głośniejsze niż wszystkie 24 szczytowe (`102,8 dB`), podnosząc hałas dzienny na `dz. 216/3` i „Osadzie Modrzewek” o ok. `+3 do +5 dB`.
+- **Łączna moc akustyczna w nocy (`LAeq N`, 1 h, norma `40,0 dB`):** wzrost samych 84 kominów dachowych z `92,2 dB` (`95,1 dB` z agregatem) do **`103,2 dB(A)`** (`+8,1` do `+11,0 dB`) — co przy nocnym marginesie `0,7 dB` w `Pkt 3` (`39,3 / 40,0 dB`) daje przekroczenie normy nocnej o ok. `7–10 dB` (`~47–50 dB`), nawet bez wentylatorów szczytowych i nocnego transportu.
+- **Kontrargumenty na możliwe odpowiedzi inwestora w Fazie 2:**
+  - *„Triac zwolni wentylatory w nocy”:* brak danych `LwA` producenta dla niższych obrotów w `zał. 10`, w tropikalną noc (135–156 t biomasy/halę przy wyłączonych szczytowych) dachowe muszą pracować na 100%, a warunek RDOŚ `pkt III.1` nie ogranicza obrotów.
+  - *„Zamontujemy tłumiki kanałowe w kominach”:* realne tłumiki `Ø 820 mm` dają zwykle `5–8 dB` (rzadko `10 dB`), zwiększają opory przepływu (spadek wydajności → częstsze załączanie szczytowych `89 dB`) i nie figurują dziś w `zał. 10`, raporcie ani w `pkt III.1` RDOŚ.
+
 ---
 
 ## 4. Gotowe tezy zarzutów do pisma (art. 33 OOŚ / SKO)
